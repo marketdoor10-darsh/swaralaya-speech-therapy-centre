@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 import {
   ABA_ITEMS,
   BEHAVIOURAL_SUBSECTIONS,
@@ -55,7 +56,7 @@ import {
             ))}
           </ul>
           <a
-            href="/services/aba-therapy/"
+            href={withBase('/services/aba-therapy/')}
             class="mt-6 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
           >
             View Dedicated ABA Therapy Page &rarr;
@@ -75,7 +76,7 @@ import {
             ))}
           </ul>
           <a
-            href="/services/behaviour-management/"
+            href={withBase('/services/behaviour-management/')}
             class="mt-6 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
           >
             View Behaviour Management Page &rarr;

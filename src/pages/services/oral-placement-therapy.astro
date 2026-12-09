@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 
 const points = [
   'Supporting oral muscle awareness and movement.',
@@ -59,10 +60,10 @@ const points = [
       </div>
 
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href="/services/child-speech-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+        <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
           Child Speech Therapy &rarr;
         </a>
-        <a href="/services/feeding-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+        <a href={withBase('/services/feeding-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
           Feeding Therapy &rarr;
         </a>
       </div>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 import { ADULT_OT_ITEMS } from '../../data/services';
 ---
 
@@ -55,7 +56,7 @@ import { ADULT_OT_ITEMS } from '../../data/services';
       <div class="mt-10 rounded-xl border border-sage-border bg-sage-light p-6">
         <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
           Centre-based sessions in Rajajinagar, home visits across nearby Bengaluru areas, and online consultations are available depending on individual needs. See also our{' '}
-          <a href="/services/adult-speech-therapy/" class="font-semibold text-teal-deep underline hover:text-leaf-green">
+          <a href={withBase('/services/adult-speech-therapy/')} class="font-semibold text-teal-deep underline hover:text-leaf-green">
             Adult Speech and Language Therapy
           </a>{' '}
           services.

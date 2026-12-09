@@ -1,9 +1,13 @@
 ---
-import { NAV_ITEMS, SITE } from '../data/site';
+import { BASE_PATH, NAV_ITEMS, SITE, withBase } from '../data/site';
 
 const currentPath = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+const isActive = (href: string) => {
+  const target = withBase(href);
+  return href === '/'
+    ? currentPath === target || currentPath === `${BASE_PATH}/` || currentPath === BASE_PATH
+    : currentPath.startsWith(target);
+};
 ---
 
 <header class="sticky top-0 z-50 border-b border-sage-border/70 bg-white/95 backdrop-blur-md">
@@ -32,9 +36,9 @@ const isActive = (href: string) =>
   <!-- Main Header Bar -->
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:py-3.5">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 focus-visible:rounded-md" aria-label="Swaralaya Speech Therapy and Rehabilitation Centre Home">
+    <a href={withBase('/')} class="flex items-center gap-3 focus-visible:rounded-md" aria-label="Swaralaya Speech Therapy and Rehabilitation Centre Home">
       <img
-        src="/images/swaralaya-header-logo.png"
+        src={withBase('/images/swaralaya-header-logo.png')}
         alt="Swaralaya Speech Therapy and Rehabilitation Centre logo"
         class="h-12 w-auto object-contain sm:h-14"
         width="260"
@@ -49,7 +53,7 @@ const isActive = (href: string) =>
           <div class="relative group" data-dropdown>
             <div class="flex items-center gap-1">
               <a
-                href={item.href}
+                href={withBase(item.href)}
                 class:list={[
                   'py-2 text-[15px] font-medium transition-colors',
                   isActive(item.href) ? 'text-leaf-green font-semibold' : 'text-teal-deep hover:text-leaf-green',
@@ -79,7 +83,7 @@ const isActive = (href: string) =>
               <div class="rounded-xl border border-sage-border bg-white p-2 shadow-lg shadow-teal-deep/8">
                 {item.children.map((sub) => (
                   <a
-                    href={sub.href}
+                    href={withBase(sub.href)}
                     class:list={[
                       'block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-sage-soft/70',
                       isActive(sub.href) ? 'bg-sage-soft/80' : '',
@@ -93,7 +97,7 @@ const isActive = (href: string) =>
                 ))}
                 <div class="mt-1 border-t border-sage-border/60 pt-1">
                   <a
-                    href="/services/"
+                    href={withBase('/services/')}
                     class="block rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-leaf-green hover:bg-sage-soft/50"
                   >
                     View All Services &rarr;
@@ -104,7 +108,7 @@ const isActive = (href: string) =>
           </div>
         ) : (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             class:list={[
               'py-2 text-[15px] font-medium transition-colors',
               isActive(item.href) ? 'text-leaf-green font-semibold' : 'text-teal-deep hover:text-leaf-green',
@@ -131,7 +135,7 @@ const isActive = (href: string) =>
         WhatsApp
       </a>
       <a
-        href="/contact-us/"
+        href={withBase('/contact-us/')}
         class="inline-flex items-center justify-center rounded-lg bg-leaf-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-leaf-hover"
       >
         Book an Appointment
@@ -175,7 +179,7 @@ const isActive = (href: string) =>
           <div class="rounded-lg border border-sage-border/70 bg-sage-light/40">
             <div class="flex items-center justify-between">
               <a
-                href={item.href}
+                href={withBase(item.href)}
                 class="flex-1 px-4 py-3 text-base font-semibold text-teal-deep"
               >
                 {item.label}
@@ -195,7 +199,7 @@ const isActive = (href: string) =>
             <div class="hidden space-y-1 border-t border-sage-border/60 px-3 py-2" data-mobile-submenu>
               {item.children.map((sub) => (
                 <a
-                  href={sub.href}
+                  href={withBase(sub.href)}
                   class="block rounded-md px-3 py-2.5 text-sm font-medium text-ink hover:bg-sage-soft/70 hover:text-teal-deep"
                 >
                   {sub.label}
@@ -205,7 +209,7 @@ const isActive = (href: string) =>
           </div>
         ) : (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             class:list={[
               'block rounded-lg px-4 py-3 text-base font-semibold',
               isActive(item.href) ? 'bg-sage-soft text-teal-deep' : 'text-teal-deep hover:bg-sage-light',
@@ -226,7 +230,7 @@ const isActive = (href: string) =>
           WhatsApp
         </a>
         <a
-          href="/contact-us/"
+          href={withBase('/contact-us/')}
           class="inline-flex items-center justify-center rounded-lg bg-leaf-green px-4 py-3 text-sm font-semibold text-white"
         >
           Book Appointment

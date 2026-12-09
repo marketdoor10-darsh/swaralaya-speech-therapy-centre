@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 
 const points = [
   'Supporting children with picky eating and food refusal.',
@@ -60,10 +61,10 @@ const points = [
       </div>
 
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href="/services/oral-placement-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+        <a href={withBase('/services/oral-placement-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
           Oral Placement Therapy (OPT) &rarr;
         </a>
-        <a href="/services/child-occupational-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+        <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
           Sensory Integration &amp; Child OT &rarr;
         </a>
       </div>

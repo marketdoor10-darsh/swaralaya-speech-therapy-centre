@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ServiceCTA from '../components/ServiceCTA.astro';
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -55,7 +55,7 @@ const breadcrumbs = [
         <div class="lg:col-span-5">
           <div class="overflow-hidden rounded-2xl border border-sage-border bg-white shadow-sm">
             <img
-              src="/images/behavioural-therapy.jpg"
+              src={withBase('/images/behavioural-therapy.jpg')}
               alt="Parent-inclusive therapy session at Swaralaya in Rajajinagar, Bengaluru"
               class="aspect-[4/3] w-full object-cover"
               width="600"

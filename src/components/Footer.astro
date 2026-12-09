@@ -1,5 +1,5 @@
 ---
-import { ALL_SERVICE_LINKS, SITE } from '../data/site';
+import { ALL_SERVICE_LINKS, SITE, withBase } from '../data/site';
 ---
 
 <footer class="border-t border-sage-border bg-teal-deep text-white">
@@ -7,9 +7,9 @@ import { ALL_SERVICE_LINKS, SITE } from '../data/site';
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
       <!-- Brand Column -->
       <div class="lg:col-span-4">
-        <a href="/" class="inline-block rounded-xl bg-white p-3.5 shadow-sm">
+        <a href={withBase('/')} class="inline-block rounded-xl bg-white p-3.5 shadow-sm">
           <img
-            src="/images/swaralaya-logo.png"
+            src={withBase('/images/swaralaya-logo.png')}
             alt="Swaralaya Speech Therapy and Rehabilitation Centre - Progress at Every Age"
             class="h-16 w-auto object-contain"
             width="280"
@@ -47,7 +47,7 @@ import { ALL_SERVICE_LINKS, SITE } from '../data/site';
         <ul class="mt-4 grid grid-cols-1 gap-2 text-sm text-white/85 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {ALL_SERVICE_LINKS.map((link) => (
             <li>
-              <a href={link.href} class="hover:text-sage-soft hover:underline transition-colors">
+              <a href={withBase(link.href)} class="hover:text-sage-soft hover:underline transition-colors">
                 {link.label}
               </a>
             </li>
@@ -91,10 +91,10 @@ import { ALL_SERVICE_LINKS, SITE } from '../data/site';
     <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/75 sm:flex-row sm:items-center">
       <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
       <div class="flex flex-wrap gap-5">
-        <a href="/about-us/" class="hover:text-white">About Us</a>
-        <a href="/our-approach/" class="hover:text-white">Our Approach</a>
-        <a href="/contact-us/" class="hover:text-white">Contact Us</a>
-        <a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>
+        <a href={withBase('/about-us/')} class="hover:text-white">About Us</a>
+        <a href={withBase('/our-approach/')} class="hover:text-white">Our Approach</a>
+        <a href={withBase('/contact-us/')} class="hover:text-white">Contact Us</a>
+        <a href={withBase('/privacy-policy/')} class="hover:text-white">Privacy Policy</a>
       </div>
     </div>
   </div>

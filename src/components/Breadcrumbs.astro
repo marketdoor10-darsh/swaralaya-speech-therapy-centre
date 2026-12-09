@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../data/site';
+
 export interface Crumb {
   name: string;
   url?: string;
@@ -17,7 +19,7 @@ const { items } = Astro.props;
       <li class="flex items-center gap-1.5">
         {index > 0 && <span aria-hidden="true" class="text-teal-deep/40">/</span>}
         {item.url ? (
-          <a href={item.url} class="hover:text-teal-deep hover:underline">
+          <a href={withBase(item.url)} class="hover:text-teal-deep hover:underline">
             {item.name}
           </a>
         ) : (

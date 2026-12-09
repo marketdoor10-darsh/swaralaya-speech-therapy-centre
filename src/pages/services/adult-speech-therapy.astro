@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 
 const areas = [
   {
@@ -83,7 +84,7 @@ const areas = [
       <div class="mt-10 rounded-xl border border-sage-border bg-sage-light p-6">
         <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
           Home-based visits and online rehabilitation sessions are available depending on individual clinical needs. We also coordinate with{' '}
-          <a href="/services/adult-occupational-therapy/" class="font-semibold text-teal-deep underline hover:text-leaf-green">
+          <a href={withBase('/services/adult-occupational-therapy/')} class="font-semibold text-teal-deep underline hover:text-leaf-green">
             Adult Occupational Therapy
           </a>{' '}
           when daily-living or upper-limb support is needed alongside communication care.

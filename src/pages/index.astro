@@ -4,7 +4,7 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import FAQSection from '../components/FAQSection.astro';
 import LocationMap from '../components/LocationMap.astro';
 import { HOME_FAQS } from '../data/faqs';
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 
 const services = [
   {
@@ -175,13 +175,13 @@ const approachSteps = [
 
           <div class="mt-7 flex flex-wrap items-center gap-3.5">
             <a
-              href="/contact-us/"
+              href={withBase('/contact-us/')}
               class="inline-flex items-center justify-center rounded-lg bg-leaf-green px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-leaf-hover"
             >
               Book an Appointment
             </a>
             <a
-              href="/services/"
+              href={withBase('/services/')}
               class="inline-flex items-center justify-center rounded-lg border border-teal-deep/25 bg-white px-6 py-3.5 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-light"
             >
               Explore Our Services
@@ -208,7 +208,7 @@ const approachSteps = [
         <div class="lg:col-span-6">
           <div class="relative overflow-hidden rounded-2xl border border-sage-border bg-sage-light shadow-md">
             <img
-              src="/images/hero-therapy.jpg"
+              src={withBase('/images/hero-therapy.jpg')}
               alt="Therapist guiding a young child in a calm, supportive speech therapy session at Swaralaya in Rajajinagar, Bengaluru"
               class="aspect-[4/3] w-full object-cover"
               width="800"
@@ -253,7 +253,7 @@ const approachSteps = [
 
       <div class="mt-8 text-center">
         <a
-          href="/about-us/"
+          href={withBase('/about-us/')}
           class="inline-flex items-center justify-center rounded-lg border border-teal-deep/30 bg-sage-light px-6 py-3 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-soft"
         >
           Learn More About Us &rarr;
@@ -282,7 +282,7 @@ const approachSteps = [
           <article class="flex flex-col overflow-hidden rounded-xl border border-sage-border bg-white shadow-sm transition-shadow hover:shadow-md">
             <div class="aspect-[16/10] w-full overflow-hidden bg-sage-soft">
               <img
-                src={service.image}
+                src={withBase(service.image)}
                 alt={service.alt}
                 class="h-full w-full object-cover"
                 width="480"
@@ -299,7 +299,7 @@ const approachSteps = [
               </p>
               <div class="mt-5 pt-3 border-t border-sage-border/60">
                 <a
-                  href={service.href}
+                  href={withBase(service.href)}
                   class="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-green hover:text-teal-deep transition-colors"
                 >
                   Learn More &rarr;
@@ -328,7 +328,7 @@ const approachSteps = [
           </p>
           <div class="mt-6 overflow-hidden rounded-xl border border-sage-border">
             <img
-              src="/images/adult-rehabilitation.jpg"
+              src={withBase('/images/adult-rehabilitation.jpg')}
               alt="Supportive adult speech and occupational rehabilitation session at Swaralaya in Bengaluru"
               class="aspect-[16/10] w-full object-cover"
               width="600"
@@ -391,7 +391,7 @@ const approachSteps = [
           </h2>
         </div>
         <a
-          href="/our-approach/"
+          href={withBase('/our-approach/')}
           class="text-sm font-semibold text-teal-deep underline hover:text-leaf-green"
         >
           Read More About Our Approach &rarr;
@@ -456,7 +456,7 @@ const approachSteps = [
           </ul>
           <div class="mt-6">
             <a
-              href="/contact-us/"
+              href={withBase('/contact-us/')}
               class="inline-flex w-full items-center justify-center rounded-lg bg-leaf-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-leaf-hover"
             >
               Enquire About Home Visits

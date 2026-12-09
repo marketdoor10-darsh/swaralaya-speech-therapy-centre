@@ -1,9 +1,29 @@
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  if (!path) return BASE_PATH ? `${BASE_PATH}/` : '/';
+  if (
+    path.startsWith('http://') ||
+    path.startsWith('https://') ||
+    path.startsWith('tel:') ||
+    path.startsWith('mailto:') ||
+    path.startsWith('#')
+  ) {
+    return path;
+  }
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (BASE_PATH && clean.startsWith(`${BASE_PATH}/`)) return clean;
+  if (BASE_PATH && clean === BASE_PATH) return `${BASE_PATH}/`;
+  return `${BASE_PATH}${clean}`;
+}
+
 export const SITE = {
   name: 'Swaralaya Speech Therapy and Rehabilitation Centre',
   shortName: 'Swaralaya',
   altName: 'Swaralaya Child Development & Rehabilitation Centre',
   tagline: 'Progress at Every Age',
-  url: 'https://swaralayarehab.in',
+  origin: 'https://marketdoor10-darsh.github.io',
+  url: 'https://marketdoor10-darsh.github.io/swaralaya-speech-therapy-centre',
   phoneDisplay: '8861958686',
   phoneFormatted: '+91 88619 58686',
   phoneHref: 'tel:+918861958686',

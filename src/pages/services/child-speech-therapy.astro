@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 
 const areas = [
   {
@@ -92,13 +93,13 @@ const areas = [
           Some children also benefit from targeted oral-motor or mealtime support alongside speech therapy:
         </p>
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href="/services/oral-placement-therapy/" class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          <a href={withBase('/services/oral-placement-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Oral Placement Therapy (OPT) &rarr;
           </a>
-          <a href="/services/feeding-therapy/" class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          <a href={withBase('/services/feeding-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Feeding Therapy &rarr;
           </a>
-          <a href="/services/child-occupational-therapy/" class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Child Occupational Therapy &rarr;
           </a>
         </div>

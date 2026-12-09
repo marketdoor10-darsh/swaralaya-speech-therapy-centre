@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 import { ADULT_OT_ITEMS, CHILD_OT_SECTIONS } from '../../data/services';
 ---
 
@@ -47,7 +48,7 @@ import { ADULT_OT_ITEMS, CHILD_OT_SECTIONS } from '../../data/services';
           </p>
         </div>
         <a
-          href="/services/child-occupational-therapy/"
+          href={withBase('/services/child-occupational-therapy/')}
           class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
         >
           View Child OT Page &rarr;
@@ -82,7 +83,7 @@ import { ADULT_OT_ITEMS, CHILD_OT_SECTIONS } from '../../data/services';
           </p>
         </div>
         <a
-          href="/services/adult-occupational-therapy/"
+          href={withBase('/services/adult-occupational-therapy/')}
           class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
         >
           View Adult OT Page &rarr;

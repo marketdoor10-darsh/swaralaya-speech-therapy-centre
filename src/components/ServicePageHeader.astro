@@ -1,6 +1,6 @@
 ---
 import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 
 interface Props {
   breadcrumbs: Crumb[];
@@ -31,7 +31,7 @@ const { breadcrumbs, eyebrow, title, intro, image, imageAlt } = Astro.props;
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a
-            href="/contact-us/"
+            href={withBase('/contact-us/')}
             class="inline-flex items-center justify-center rounded-lg bg-leaf-green px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-leaf-hover"
           >
             Book an Appointment
@@ -57,7 +57,7 @@ const { breadcrumbs, eyebrow, title, intro, image, imageAlt } = Astro.props;
         <div class="lg:col-span-5">
           <div class="overflow-hidden rounded-2xl border border-sage-border bg-white shadow-sm">
             <img
-              src={image}
+              src={withBase(image)}
               alt={imageAlt || title}
               class="aspect-[4/3] w-full object-cover"
               width="600"

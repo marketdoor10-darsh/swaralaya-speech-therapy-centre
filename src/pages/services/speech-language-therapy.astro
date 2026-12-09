@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
 
 const childAreas = [
   {
@@ -112,7 +113,7 @@ const adultAreas = [
           </p>
         </div>
         <a
-          href="/services/child-speech-therapy/"
+          href={withBase('/services/child-speech-therapy/')}
           class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
         >
           View Child Speech Therapy Page &rarr;
@@ -149,7 +150,7 @@ const adultAreas = [
             <li>&bull; Addressing specific oral-motor difficulties.</li>
           </ul>
           <a
-            href="/services/oral-placement-therapy/"
+            href={withBase('/services/oral-placement-therapy/')}
             class="mt-5 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
           >
             Learn More About OPT &rarr;
@@ -168,7 +169,7 @@ const adultAreas = [
             <li>&bull; Addressing oral sensory-related feeding difficulties.</li>
           </ul>
           <a
-            href="/services/feeding-therapy/"
+            href={withBase('/services/feeding-therapy/')}
             class="mt-5 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
           >
             Learn More About Feeding Therapy &rarr;
@@ -191,7 +192,7 @@ const adultAreas = [
           </p>
         </div>
         <a
-          href="/services/adult-speech-therapy/"
+          href={withBase('/services/adult-speech-therapy/')}
           class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
         >
           View Adult Speech Therapy Page &rarr;

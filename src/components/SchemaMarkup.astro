@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 
 export interface BreadcrumbItem {
   name: string;
@@ -95,7 +95,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
       '@type': 'ListItem',
       position: index + 1,
       name: crumb.name,
-      item: `${SITE.url}${crumb.url}`,
+      item: `${SITE.origin}${withBase(crumb.url)}`,
     })),
   });
 }
@@ -106,7 +106,7 @@ if (serviceSchema) {
     name: serviceSchema.name,
     description: serviceSchema.description,
     serviceType: serviceSchema.serviceType,
-    url: `${SITE.url}${serviceSchema.url}`,
+    url: `${SITE.origin}${withBase(serviceSchema.url)}`,
     provider: { '@id': `${SITE.url}/#organization` },
     areaServed: SITE.serviceAreas.map((area) => ({
       '@type': 'Place',

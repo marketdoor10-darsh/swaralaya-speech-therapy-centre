@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 ---
 
 <BaseLayout
@@ -20,13 +20,13 @@ import { SITE } from '../data/site';
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
         <a
-          href="/"
+          href={withBase('/')}
           class="rounded-lg bg-leaf-green px-6 py-3 text-sm font-semibold text-white hover:bg-leaf-hover"
         >
           Back to Home
         </a>
         <a
-          href="/services/"
+          href={withBase('/services/')}
           class="rounded-lg border border-teal-deep/25 px-6 py-3 text-sm font-semibold text-teal-deep hover:bg-sage-light"
         >
           Explore Services
