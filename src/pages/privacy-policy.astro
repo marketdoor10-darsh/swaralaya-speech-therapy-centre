@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy/' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy | Swaralaya Speech Therapy and Rehabilitation Centre"
+  description="Privacy Policy for Swaralaya Speech Therapy and Rehabilitation Centre in Rajajinagar, Bengaluru."
+  canonicalPath="/privacy-policy/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-sage-light/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Privacy Policy' }]} />
+      <h1 class="font-serif text-4xl font-bold text-teal-deep sm:text-5xl">Privacy Policy</h1>
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl space-y-6 px-4 text-base leading-relaxed text-ink-muted sm:px-6">
+      <p>
+        {SITE.name} respects the privacy and confidentiality of every parent, caregiver, and individual who visits our website or contacts our centre.
+      </p>
+
+      <div>
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">Information We Collect</h2>
+        <p class="mt-2">
+          Our online enquiry form collects only basic contact information—your name, phone number, optional email address, service of interest, preferred therapy mode (centre visit, home visit, or online), and optional preferred contact time—solely so our team can respond to your appointment enquiry.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">Sensitive Health Information</h2>
+        <p class="mt-2">
+          We intentionally do not collect detailed medical histories, clinical diagnoses, or sensitive health records through our public website form. Any clinical details are discussed directly and confidentially during your consultation with our team.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">Contact</h2>
+        <p class="mt-2">
+          For any questions regarding this policy or your enquiry details, please contact us at{' '}
+          <a href={SITE.phoneHref} class="font-semibold text-teal-deep underline">{SITE.phoneDisplay}</a> or visit us at {SITE.address.full}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

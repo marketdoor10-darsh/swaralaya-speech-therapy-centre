@@ -1,0 +1,138 @@
+---
+import { SITE } from '../data/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  breadcrumbs?: BreadcrumbItem[];
+  serviceSchema?: {
+    name: string;
+    description: string;
+    url: string;
+    serviceType: string;
+  };
+  faqs?: FAQItem[];
+}
+
+const { title, description, canonicalUrl, breadcrumbs, serviceSchema, faqs } = Astro.props;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': ['MedicalBusiness', 'LocalBusiness'],
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    alternateName: SITE.altName,
+    slogan: SITE.tagline,
+    url: SITE.url,
+    logo: `${SITE.url}/images/swaralaya-logo.png`,
+    image: `${SITE.url}/images/hero-therapy.jpg`,
+    telephone: '+918861958686',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address.street,
+      addressLocality: `${SITE.address.locality}, ${SITE.address.city}`,
+      addressRegion: SITE.address.state,
+      postalCode: SITE.address.postalCode,
+      addressCountry: 'IN',
+    },
+    areaServed: SITE.serviceAreas.map((area) => ({
+      '@type': 'Place',
+      name: `${area}, Bengaluru`,
+    })),
+    availableChannel: [
+      {
+        '@type': 'ServiceChannel',
+        name: 'Centre-based therapy',
+        serviceLocation: {
+          '@type': 'Place',
+          name: SITE.name,
+          address: SITE.address.full,
+        },
+      },
+      {
+        '@type': 'ServiceChannel',
+        name: 'Home-based therapy',
+      },
+      {
+        '@type': 'ServiceChannel',
+        name: 'Online therapy',
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#organization` },
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: `${SITE.url}${crumb.url}`,
+    })),
+  });
+}
+
+if (serviceSchema) {
+  graph.push({
+    '@type': 'Service',
+    name: serviceSchema.name,
+    description: serviceSchema.description,
+    serviceType: serviceSchema.serviceType,
+    url: `${SITE.url}${serviceSchema.url}`,
+    provider: { '@id': `${SITE.url}/#organization` },
+    areaServed: SITE.serviceAreas.map((area) => ({
+      '@type': 'Place',
+      name: `${area}, Bengaluru`,
+    })),
+  });
+}
+
+if (faqs && faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+const schemaJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+
+<script type="application/ld+json" set:html={schemaJson} />

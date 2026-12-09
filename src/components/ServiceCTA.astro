@@ -1,0 +1,44 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Speak With Our Multidisciplinary Team',
+  description = 'Available for centre-based sessions in Rajajinagar, Bengaluru, as well as home visits and online therapy. Individual service suitability and arrangements can be confirmed with our team.',
+} = Astro.props;
+---
+
+<section class="bg-sage-soft/75 py-14 sm:py-16">
+  <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+    <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">{title}</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+      {description}
+    </p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+      <a
+        href="/contact-us/"
+        class="inline-flex items-center justify-center rounded-lg bg-leaf-green px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-leaf-hover"
+      >
+        Book an Appointment
+      </a>
+      <a
+        href={SITE.whatsappEnquiryHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center rounded-lg border border-teal-deep/25 bg-white px-6 py-3 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-light"
+      >
+        Enquire on WhatsApp
+      </a>
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex items-center justify-center rounded-lg border border-teal-deep/25 bg-white px-6 py-3 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-light"
+      >
+        Call {SITE.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</section>

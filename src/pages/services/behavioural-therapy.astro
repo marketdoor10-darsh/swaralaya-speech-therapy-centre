@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import {
+  ABA_ITEMS,
+  BEHAVIOURAL_SUBSECTIONS,
+  BEHAVIOUR_MANAGEMENT_ITEMS,
+} from '../../data/services';
+---
+
+<BaseLayout
+  title="Behavioural Therapy & ABA Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Behavioural Therapy and ABA Therapy in Rajajinagar, Bengaluru—supporting communication, attention, emotional regulation, social skills, behaviour management, and parent training."
+  canonicalPath="/services/behavioural-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Behavioural Therapy',
+    description: 'Building positive behaviours, communication, social skills, emotional regulation, and independence.',
+    url: '/services/behavioural-therapy/',
+    serviceType: 'Behavioural Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Behavioural Therapy' },
+    ]}
+    eyebrow="Behavioural & Developmental Support"
+    title="Behavioural Therapy"
+    intro="Building positive behaviours, communication, social skills and independence—with structured, parent-inclusive support at our Rajajinagar centre, at home, or online."
+    image="/images/behavioural-therapy.jpg"
+    imageAlt="Therapist and parents working with a child during behavioural therapy at Swaralaya"
+  />
+
+  <!-- 1. ABA Therapy & 2. Behaviour Management -->
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <article class="rounded-2xl border border-sage-border bg-cream p-7">
+          <h2 class="font-serif text-3xl font-semibold text-teal-deep">
+            1. ABA Therapy (Applied Behaviour Analysis)
+          </h2>
+          <p class="mt-2 text-base text-ink-muted">
+            Structured, individualised therapy to help children develop meaningful everyday skills.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {ABA_ITEMS.map((item) => (
+              <li>&bull; {item}</li>
+            ))}
+          </ul>
+          <a
+            href="/services/aba-therapy/"
+            class="mt-6 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
+          >
+            View Dedicated ABA Therapy Page &rarr;
+          </a>
+        </article>
+
+        <article class="rounded-2xl border border-sage-border bg-cream p-7">
+          <h2 class="font-serif text-3xl font-semibold text-teal-deep">
+            2. Behaviour Management
+          </h2>
+          <p class="mt-2 text-base text-ink-muted">
+            Compassionate, structured support to understand triggers and build safer, positive routines.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {BEHAVIOUR_MANAGEMENT_ITEMS.map((item) => (
+              <li>&bull; {item}</li>
+            ))}
+          </ul>
+          <a
+            href="/services/behaviour-management/"
+            class="mt-6 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
+          >
+            View Behaviour Management Page &rarr;
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 to 6: Attention, Social Skills, Emotional Regulation, Parent Training -->
+  <section class="border-t border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-2">
+        {BEHAVIOURAL_SUBSECTIONS.map((sub, idx) => (
+          <article class="rounded-2xl border border-sage-border bg-white p-7 shadow-sm">
+            <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+              {idx + 3}. {sub.title}
+            </h2>
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+              {sub.items.map((item) => (
+                <li>&bull; {item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Book a Behavioural Therapy Consultation" />
+</BaseLayout>

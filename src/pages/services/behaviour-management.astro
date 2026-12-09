@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { BEHAVIOURAL_SUBSECTIONS, BEHAVIOUR_MANAGEMENT_ITEMS } from '../../data/services';
+---
+
+<BaseLayout
+  title="Behaviour Management & Parent Training in Bengaluru | Swaralaya"
+  description="Supportive Behaviour Management in Rajajinagar, Bengaluru for tantrums, meltdowns, emotional regulation, attention skills, and practical parent training."
+  canonicalPath="/services/behaviour-management/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
+    { name: 'Behaviour Management', url: '/services/behaviour-management/' },
+  ]}
+  serviceSchema={{
+    name: 'Behaviour Management',
+    description: 'Supporting children with tantrums, meltdowns, emotional regulation, and positive behaviour patterns.',
+    url: '/services/behaviour-management/',
+    serviceType: 'Behaviour Management Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
+      { name: 'Behaviour Management' },
+    ]}
+    eyebrow="Positive Behaviour & Emotional Support"
+    title="Behaviour Management"
+    intro="Helping children build positive behaviour patterns, emotional regulation, and calmer everyday routines—while empowering parents with practical home strategies."
+    image="/images/behavioural-therapy.jpg"
+    imageAlt="Behaviour management and parent guidance session at Swaralaya in Bengaluru"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        How Behaviour Management Helps
+      </h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {BEHAVIOUR_MANAGEMENT_ITEMS.map((item) => (
+          <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
+              &#10003;
+            </span>
+            <p class="text-base text-ink-muted">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {BEHAVIOURAL_SUBSECTIONS.slice(2).map((sub) => (
+          <article class="rounded-2xl border border-sage-border bg-sage-light/70 p-6">
+            <h3 class="font-serif text-2xl font-semibold text-teal-deep">{sub.title}</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+              {sub.items.map((item) => (
+                <li>&bull; {item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Speak With Us About Behaviour Support" />
+</BaseLayout>

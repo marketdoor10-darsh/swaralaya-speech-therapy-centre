@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+
+const areas = [
+  {
+    title: 'Speech Delay and Late Talking',
+    desc: 'Helping children who are not talking or using words as expected for their age.',
+  },
+  {
+    title: 'Autism',
+    desc: 'Helping children develop communication, language, social interaction and play skills.',
+  },
+  {
+    title: 'ADHD',
+    desc: 'Helping children improve listening, attention, following instructions and communication.',
+  },
+  {
+    title: 'Global Developmental Delay',
+    desc: 'Supporting children’s speech, language and overall communication development.',
+  },
+  {
+    title: 'Difficulty Pronouncing Words',
+    desc: 'Helping children speak clearly and pronounce sounds correctly.',
+  },
+  {
+    title: 'Stammering (Stuttering)',
+    desc: 'Helping children who repeat sounds, stretch words or get stuck while speaking.',
+  },
+  {
+    title: 'Language Difficulties',
+    desc: 'Helping children understand what others say, learn new words and form sentences.',
+  },
+  {
+    title: 'Social Communication Difficulties',
+    desc: 'Helping children develop conversation skills, take turns, interact and communicate with others.',
+  },
+];
+---
+
+<BaseLayout
+  title="Child Speech Therapy in Rajajinagar, Bengaluru | Speech Delay & Autism"
+  description="Child Speech and Language Therapy in Rajajinagar, Bengaluru for speech delay, late talking, autism, ADHD, pronunciation, stammering, and social communication. Centre, home & online."
+  canonicalPath="/services/child-speech-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Speech and Language Therapy', url: '/services/speech-language-therapy/' },
+    { name: 'Child Speech Therapy', url: '/services/child-speech-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Child Speech and Language Therapy',
+    description: 'Helping children develop speech, language, clarity, fluency, and social communication skills.',
+    url: '/services/child-speech-therapy/',
+    serviceType: 'Pediatric Speech Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
+      { name: 'Child Speech Therapy' },
+    ]}
+    eyebrow="Pediatric Speech Therapy"
+    title="Child Speech and Language Therapy"
+    intro="Warm, structured, parent-inclusive therapy helping children in Rajajinagar and across Bengaluru build meaningful words, clarity, confidence, and social communication."
+    image="/images/hero-therapy.jpg"
+    imageAlt="Child speech and language therapy session at Swaralaya in Rajajinagar"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        How We Support Children’s Communication
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {areas.map((item) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{item.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Specialised Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Some children also benefit from targeted oral-motor or mealtime support alongside speech therapy:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="/services/oral-placement-therapy/" class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Oral Placement Therapy (OPT) &rarr;
+          </a>
+          <a href="/services/feeding-therapy/" class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Feeding Therapy &rarr;
+          </a>
+          <a href="/services/child-occupational-therapy/" class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Book a Child Speech & Language Consultation" />
+</BaseLayout>

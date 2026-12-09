@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+
+const points = [
+  'Supporting children with picky eating and food refusal.',
+  'Helping children accept new food textures and tastes.',
+  'Improving chewing and oral feeding skills.',
+  'Supporting children with difficulty transitioning to age-appropriate foods.',
+  'Addressing oral sensory-related feeding difficulties.',
+];
+---
+
+<BaseLayout
+  title="Feeding Therapy in Rajajinagar, Bengaluru | Picky Eating & Oral Sensory Care"
+  description="Feeding Therapy in Rajajinagar, Bengaluru supporting children with picky eating, food refusal, texture acceptance, chewing skills, and oral sensory feeding difficulties."
+  canonicalPath="/services/feeding-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Speech and Language Therapy', url: '/services/speech-language-therapy/' },
+    { name: 'Feeding Therapy', url: '/services/feeding-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Feeding Therapy',
+    description: 'Supporting children with picky eating, food refusal, chewing, and oral sensory feeding skills.',
+    url: '/services/feeding-therapy/',
+    serviceType: 'Pediatric Feeding Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
+      { name: 'Feeding Therapy' },
+    ]}
+    eyebrow="Specialised Pediatric Support"
+    title="Feeding Therapy"
+    intro="Gentle, structured feeding support helping children build comfort with new textures, tastes, chewing, and calmer mealtimes."
+    image="/images/hero-therapy.jpg"
+    imageAlt="Pediatric feeding therapy consultation at Swaralaya in Bengaluru"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        How Feeding Therapy Helps
+      </h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {points.map((point) => (
+          <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
+              &#10003;
+            </span>
+            <p class="text-base text-ink-muted">{point}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/services/oral-placement-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          Oral Placement Therapy (OPT) &rarr;
+        </a>
+        <a href="/services/child-occupational-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          Sensory Integration &amp; Child OT &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Book a Feeding Therapy Consultation" />
+</BaseLayout>

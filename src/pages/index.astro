@@ -1,0 +1,522 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import FAQSection from '../components/FAQSection.astro';
+import LocationMap from '../components/LocationMap.astro';
+import { HOME_FAQS } from '../data/faqs';
+import { SITE } from '../data/site';
+
+const services = [
+  {
+    title: 'Speech and Language Therapy',
+    href: '/services/speech-language-therapy/',
+    image: '/images/hero-therapy.jpg',
+    alt: 'Speech therapist working with a child on communication and language skills at Swaralaya in Rajajinagar',
+    description:
+      'Supporting speech delay, autism, ADHD, pronunciation, stammering, oral placement therapy (OPT), feeding therapy, and adult speech, voice, and swallowing rehabilitation.',
+  },
+  {
+    title: 'Occupational Therapy',
+    href: '/services/occupational-therapy/',
+    image: '/images/occupational-therapy.jpg',
+    alt: 'Sensory integration and pediatric occupational therapy room with wooden balance and fine-motor equipment',
+    description:
+      'Building sensory integration, fine and gross motor skills, handwriting readiness, toilet training, self-care independence, and adult upper-limb rehabilitation.',
+  },
+  {
+    title: 'Behavioural Therapy',
+    href: '/services/behavioural-therapy/',
+    image: '/images/behavioural-therapy.jpg',
+    alt: 'Therapist and parents collaborating with a child using visual learning cards during behavioural therapy',
+    description:
+      'Structured ABA therapy, behaviour management, attention and listening skills, social interaction, emotional regulation, and practical parent training.',
+  },
+  {
+    title: 'Physiotherapy',
+    href: '/services/physiotherapy/',
+    image: '/images/adult-rehabilitation.jpg',
+    alt: 'Multidisciplinary rehabilitation support environment at Swaralaya in Bengaluru',
+    description:
+      'Part of our multidisciplinary rehabilitation centre in Rajajinagar. Detailed physiotherapy scope is currently being confirmed with our team.',
+    isDraft: true,
+  },
+];
+
+const whoWeSupport = [
+  {
+    title: 'Infants & Toddlers',
+    detail: 'Early communication, oral-motor, feeding, and developmental milestone support.',
+  },
+  {
+    title: 'Children Aged 0–12 Years',
+    detail: 'Speech clarity, language building, school readiness, motor coordination, and daily living skills.',
+  },
+  {
+    title: 'Autism, Speech Delay & ADHD',
+    detail: 'Individualised speech, sensory integration, ABA, and social communication support.',
+  },
+  {
+    title: 'Adolescents with Developmental Needs',
+    detail: 'Functional communication, emotional regulation, social skills, and everyday independence.',
+  },
+  {
+    title: 'Adult Speech, Voice & Swallowing',
+    detail: 'Rehabilitation for aphasia, apraxia, slurred speech, voice strain, and swallowing difficulties.',
+  },
+  {
+    title: 'Neurological Rehabilitation',
+    detail: 'Communication and functional daily-living recovery following stroke and neurological conditions.',
+  },
+];
+
+const differentiators = [
+  {
+    title: 'Parent-Inclusive Approach',
+    text: 'Parents and caregivers are actively involved through guidance, training, and structured home programmes.',
+  },
+  {
+    title: 'Individualised Therapy',
+    text: 'Therapy plans are designed around each individual’s strengths, needs, and developmental goals.',
+  },
+  {
+    title: 'Functional Skill Development',
+    text: 'We focus on practical skills that can be meaningfully used in everyday home, school, and community life.',
+  },
+  {
+    title: 'Multidisciplinary Support',
+    text: 'Access to multiple therapeutic disciplines coordinated under one supportive centre.',
+  },
+  {
+    title: 'Support Across Every Age',
+    text: 'Thoughtful care for infants, children, adolescents, and adults—reflecting Progress at Every Age.',
+  },
+  {
+    title: 'Flexible Therapy Options',
+    text: 'Centre-based sessions in Rajajinagar alongside home-based visits and online therapy options.',
+  },
+];
+
+const approachSteps = [
+  {
+    step: '01',
+    title: 'Initial Enquiry',
+    text: 'Reach out by phone, WhatsApp, or our enquiry form to share your goals and preferred mode of therapy.',
+  },
+  {
+    step: '02',
+    title: 'Assessment & Understanding',
+    text: 'We carefully observe communication, sensory, motor, or behavioural needs and listen to family priorities.',
+  },
+  {
+    step: '03',
+    title: 'Individualised Therapy Planning',
+    text: 'A tailored, evidence-based intervention plan is created around functional everyday goals.',
+  },
+  {
+    step: '04',
+    title: 'Structured Intervention',
+    text: 'Calm, engaging one-on-one or multidisciplinary sessions paced to the individual’s comfort and readiness.',
+  },
+  {
+    step: '05',
+    title: 'Parent & Caregiver Involvement',
+    text: 'Practical strategies and home programmes so progress continues naturally beyond the therapy room.',
+  },
+  {
+    step: '06',
+    title: 'Regular Progress Discussions',
+    text: 'Ongoing reviews with families and caregivers to adjust goals and support steady development.',
+  },
+];
+---
+
+<BaseLayout
+  title="Swaralaya Speech Therapy and Rehabilitation Centre | Rajajinagar, Bengaluru"
+  description="Swaralaya Speech Therapy and Rehabilitation Centre in Rajajinagar, Bengaluru offers Speech & Language Therapy, Occupational Therapy, and Behavioural Therapy for children, adolescents, and adults. Centre visits, home visits & online therapy."
+  canonicalPath="/"
+  faqs={HOME_FAQS}
+>
+  <!-- 2. HERO SECTION -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-sage-light/70 via-white to-white py-12 sm:py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <div class="space-y-2">
+            <div>
+              <p class="inline-block rounded-full bg-teal-deep px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                Speech Therapy &amp; Rehabilitation Centre
+              </p>
+            </div>
+            <div>
+              <p class="inline-block rounded-md border-l-4 border-leaf-green bg-sage-soft px-3 py-1 font-serif text-xl italic font-bold text-teal-deep">
+                {SITE.tagline}
+              </p>
+            </div>
+            <p class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-teal-deep/85">
+              <svg class="h-3.5 w-3.5 text-leaf-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              Rajajinagar, Bengaluru
+            </p>
+          </div>
+
+          <h1 class="mt-4 font-serif text-4xl font-bold leading-[1.15] text-teal-deep sm:text-5xl lg:text-[54px]">
+            Helping Every Individual Communicate, Grow and Thrive.
+          </h1>
+
+          <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
+            Swaralaya Child Development &amp; Rehabilitation Centre provides personalised speech therapy, occupational therapy and behavioural support for children, adolescents and adults in Rajajinagar, Bengaluru.
+          </p>
+
+          <p class="mt-3 font-serif text-xl italic font-semibold text-leaf-green">
+            Progress at Every Age.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="/contact-us/"
+              class="inline-flex items-center justify-center rounded-lg bg-leaf-green px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-leaf-hover"
+            >
+              Book an Appointment
+            </a>
+            <a
+              href="/services/"
+              class="inline-flex items-center justify-center rounded-lg border border-teal-deep/25 bg-white px-6 py-3.5 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-light"
+            >
+              Explore Our Services
+            </a>
+            <a
+              href={SITE.whatsappEnquiryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg bg-sage-soft px-5 py-3.5 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-border/60"
+            >
+              WhatsApp Enquiry
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-sage-border/70 pt-5 text-xs font-medium text-ink-muted sm:text-sm">
+            <span>Centre-Based Therapy</span>
+            <span aria-hidden="true" class="text-leaf-green">&bull;</span>
+            <span>Home Visits in Bengaluru</span>
+            <span aria-hidden="true" class="text-leaf-green">&bull;</span>
+            <span>Online Therapy</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative overflow-hidden rounded-2xl border border-sage-border bg-sage-light shadow-md">
+            <img
+              src="/images/hero-therapy.jpg"
+              alt="Therapist guiding a young child in a calm, supportive speech therapy session at Swaralaya in Rajajinagar, Bengaluru"
+              class="aspect-[4/3] w-full object-cover"
+              width="800"
+              height="600"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTRODUCTION – ABOUT SWARALAYA -->
+  <section class="border-y border-sage-border/60 bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-leaf-green">
+          About Our Centre
+        </span>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Welcome to Swaralaya
+        </h2>
+      </div>
+
+      <div class="mt-8 space-y-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+        <p>
+          Swaralaya Child Development &amp; Rehabilitation Centre is a multidisciplinary therapy centre located in Rajajinagar, Bengaluru, providing comprehensive therapeutic services for children, adolescents and adults.
+        </p>
+        <p>
+          We offer Speech and Language Therapy, Occupational Therapy, Behavioural Therapy and Physiotherapy, supporting individuals with Autism Spectrum Disorder, Speech and Language Delay, ADHD, Global Developmental Delay, communication difficulties, sensory processing challenges, developmental delays and neurological conditions.
+        </p>
+        <p>
+          At Swaralaya, we believe therapy should extend beyond the clinic. Our approach focuses on individualised, evidence-based intervention, parent-inclusive therapy and functional skill development.
+        </p>
+        <p>
+          We actively involve parents and caregivers in the therapeutic process through guidance, training and structured home programmes.
+        </p>
+        <p>
+          Our goal is to develop meaningful communication, social interaction, independence and everyday living skills, helping individuals participate more confidently in their daily environments.
+        </p>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a
+          href="/about-us/"
+          class="inline-flex items-center justify-center rounded-lg border border-teal-deep/30 bg-sage-light px-6 py-3 text-sm font-semibold text-teal-deep transition-colors hover:bg-sage-soft"
+        >
+          Learn More About Us &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUR SERVICES -->
+  <section class="bg-sage-light/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-leaf-green">
+          Our Services
+        </span>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Comprehensive Therapy Services
+        </h2>
+        <p class="mt-3 text-base text-ink-muted sm:text-lg">
+          Individualised support designed to help every individual develop meaningful skills and greater independence.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((service) => (
+          <article class="flex flex-col overflow-hidden rounded-xl border border-sage-border bg-white shadow-sm transition-shadow hover:shadow-md">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-sage-soft">
+              <img
+                src={service.image}
+                alt={service.alt}
+                class="h-full w-full object-cover"
+                width="480"
+                height="300"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-serif text-2xl font-semibold text-teal-deep">
+                {service.title}
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                {service.description}
+              </p>
+              <div class="mt-5 pt-3 border-t border-sage-border/60">
+                <a
+                  href={service.href}
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-green hover:text-teal-deep transition-colors"
+                >
+                  Learn More &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHO WE SUPPORT -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-leaf-green">
+            Who We Support
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            Care Across Every Stage of Life
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-muted">
+            From early developmental support for infants and toddlers to adolescent skill-building and adult neurological rehabilitation, our multidisciplinary team tailors care to each person’s stage and goals.
+          </p>
+          <div class="mt-6 overflow-hidden rounded-xl border border-sage-border">
+            <img
+              src="/images/adult-rehabilitation.jpg"
+              alt="Supportive adult speech and occupational rehabilitation session at Swaralaya in Bengaluru"
+              class="aspect-[16/10] w-full object-cover"
+              width="600"
+              height="375"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {whoWeSupport.map((group) => (
+            <div class="rounded-xl border border-sage-border bg-cream p-5">
+              <h3 class="font-serif text-xl font-semibold text-teal-deep">{group.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{group.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHY CHOOSE SWARALAYA? -->
+  <section class="bg-sage-soft/75 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="text-xs font-semibold uppercase tracking-widest text-leaf-green">
+          Why Choose Swaralaya?
+        </span>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Care That Goes Beyond Therapy
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {differentiators.map((item) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-sm">
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sage-soft text-leaf-green">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-teal-deep">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR APPROACH -->
+  <section class="bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-leaf-green">
+            Our Approach
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            A Thoughtful, Step-by-Step Therapy Journey
+          </h2>
+        </div>
+        <a
+          href="/our-approach/"
+          class="text-sm font-semibold text-teal-deep underline hover:text-leaf-green"
+        >
+          Read More About Our Approach &rarr;
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {approachSteps.map((item) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <span class="font-serif text-2xl font-bold text-leaf-green">{item.step}</span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. HOME VISITS AND ONLINE THERAPY -->
+  <section class="bg-teal-deep py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage-soft">
+            Flexible Care Delivery
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            Therapy That Fits Your Everyday Life
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-white/85">
+            Every family and individual has different schedules and comfort needs. Swaralaya offers centre-based sessions in Rajajinagar, home visits across nearby Bengaluru neighbourhoods, and online therapy options. Individual service suitability and arrangements can be confirmed directly with our centre.
+          </p>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-lg border border-white/15 bg-white/10 p-4">
+              <p class="font-semibold text-sage-soft">Centre-Based</p>
+              <p class="mt-1 text-xs text-white/80">Structured sessions at our Rajajinagar centre.</p>
+            </div>
+            <div class="rounded-lg border border-white/15 bg-white/10 p-4">
+              <p class="font-semibold text-sage-soft">Home Visits</p>
+              <p class="mt-1 text-xs text-white/80">Therapy in the familiarity of your home environment.</p>
+            </div>
+            <div class="rounded-lg border border-white/15 bg-white/10 p-4">
+              <p class="font-semibold text-sage-soft">Online Therapy</p>
+              <p class="mt-1 text-xs text-white/80">Remote sessions and parent guidance where suitable.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/15 bg-white/10 p-6 lg:col-span-5 sm:p-8">
+          <h3 class="font-serif text-2xl font-semibold text-white">Areas We Serve</h3>
+          <p class="mt-2 text-sm text-white/80">
+            Conveniently accessible from and providing home visits across:
+          </p>
+          <ul class="mt-4 grid grid-cols-2 gap-2 text-sm text-sage-soft">
+            {SITE.serviceAreas.map((area) => (
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-leaf-green" aria-hidden="true"></span>
+                {area}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6">
+            <a
+              href="/contact-us/"
+              class="inline-flex w-full items-center justify-center rounded-lg bg-leaf-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-leaf-hover"
+            >
+              Enquire About Home Visits
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AEO / GEO FAQs -->
+  <FAQSection items={HOME_FAQS} />
+
+  <!-- 9. CONTACT AND APPOINTMENT ENQUIRY -->
+  <section id="enquiry" class="border-t border-sage-border bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-leaf-green">
+            Get in Touch
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            Book an Appointment or Speak With Our Team
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-muted">
+            Whether you are looking for an initial developmental consultation for your child or speech and occupational rehabilitation for an adult, we are here to guide you clearly and warmly.
+          </p>
+
+          <div class="mt-6 space-y-4 rounded-xl border border-sage-border bg-sage-light p-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Call Us Directly</p>
+              <a href={SITE.phoneHref} class="mt-1 block font-serif text-2xl font-bold text-teal-deep hover:text-leaf-green">
+                {SITE.phoneDisplay}
+              </a>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">WhatsApp Enquiry</p>
+              <a
+                href={SITE.whatsappEnquiryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
+              >
+                Message us on WhatsApp (+91 88619 58686) &rarr;
+              </a>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Centre Address</p>
+              <p class="mt-1 text-sm text-ink-muted">{SITE.address.full}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <EnquiryForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. LOCATION AND MAP -->
+  <LocationMap />
+</BaseLayout>

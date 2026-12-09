@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import LocationMap from '../components/LocationMap.astro';
+import { SITE } from '../data/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Contact Us', url: '/contact-us/' },
+];
+---
+
+<BaseLayout
+  title="Contact Us & Book an Appointment | Swaralaya Rajajinagar, Bengaluru"
+  description="Contact Swaralaya Speech Therapy and Rehabilitation Centre in Rajajinagar, Bengaluru. Call 8861958686, enquire on WhatsApp, or book a centre visit, home visit, or online therapy session."
+  canonicalPath="/contact-us/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-sage-light/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Contact Us' }]} />
+      <h1 class="font-serif text-4xl font-bold text-teal-deep sm:text-5xl">
+        Contact Swaralaya &amp; Book an Appointment
+      </h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-muted">
+        Reach out to discuss Speech and Language Therapy, Occupational Therapy, or Behavioural Therapy—available at our Rajajinagar centre, through home visits, or online.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-5">
+          <div class="rounded-2xl border border-sage-border bg-sage-light p-6 sm:p-7">
+            <h2 class="font-serif text-2xl font-semibold text-teal-deep">Direct Contact</h2>
+            <div class="mt-5 space-y-5 text-sm text-ink-muted">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-leaf-green">Telephone</p>
+                <a href={SITE.phoneHref} class="mt-1 block font-serif text-2xl font-bold text-teal-deep hover:text-leaf-green">
+                  {SITE.phoneDisplay}
+                </a>
+                <a href={SITE.phoneHref} class="mt-1 inline-block text-xs font-semibold text-teal-deep underline">
+                  Tap to Call &rarr;
+                </a>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-leaf-green">WhatsApp</p>
+                <a
+                  href={SITE.whatsappEnquiryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-leaf-green px-4 py-2.5 text-sm font-semibold text-white hover:bg-leaf-hover"
+                >
+                  Chat on WhatsApp (+91 88619 58686)
+                </a>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-leaf-green">Centre Address</p>
+                <address class="mt-1 not-italic leading-relaxed text-ink">
+                  <strong>{SITE.name}</strong><br />
+                  {SITE.address.street},<br />
+                  {SITE.address.locality}, {SITE.address.city},<br />
+                  {SITE.address.state} &ndash; {SITE.address.postalCode}, {SITE.address.country}.
+                </address>
+                <a
+                  href={SITE.mapsQueryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-2 inline-block text-xs font-semibold text-teal-deep underline hover:text-leaf-green"
+                >
+                  Open in Google Maps &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-sage-border bg-white p-6">
+            <h2 class="font-serif text-xl font-semibold text-teal-deep">Service Modes &amp; Areas</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              We offer <strong>Centre-based therapy</strong>, <strong>Home-based therapy</strong>, and <strong>Online therapy</strong> across {SITE.serviceAreas.join(', ')}. Individual service suitability and scheduling arrangements can be confirmed with our team.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <EnquiryForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LocationMap />
+</BaseLayout>

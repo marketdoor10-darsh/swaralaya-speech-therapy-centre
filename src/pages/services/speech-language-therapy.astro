@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+
+const childAreas = [
+  {
+    title: 'Speech Delay and Late Talking',
+    desc: 'Helping children who are not talking or using words as expected for their age.',
+  },
+  {
+    title: 'Autism',
+    desc: 'Helping children develop communication, language, social interaction and play skills.',
+  },
+  {
+    title: 'ADHD',
+    desc: 'Helping children improve listening, attention, following instructions and communication.',
+  },
+  {
+    title: 'Global Developmental Delay',
+    desc: 'Supporting children’s speech, language and overall communication development.',
+  },
+  {
+    title: 'Difficulty Pronouncing Words',
+    desc: 'Helping children speak clearly and pronounce sounds correctly.',
+  },
+  {
+    title: 'Stammering (Stuttering)',
+    desc: 'Helping children who repeat sounds, stretch words or get stuck while speaking.',
+  },
+  {
+    title: 'Language Difficulties',
+    desc: 'Helping children understand what others say, learn new words and form sentences.',
+  },
+  {
+    title: 'Social Communication Difficulties',
+    desc: 'Helping children develop conversation skills, take turns, interact and communicate with others.',
+  },
+];
+
+const adultAreas = [
+  {
+    title: 'Speech Difficulties After Stroke',
+    desc: 'Helping individuals regain speech and communication skills.',
+  },
+  {
+    title: 'Aphasia',
+    desc: 'Helping people who have difficulty finding words, understanding language or expressing themselves.',
+  },
+  {
+    title: 'Unclear or Slurred Speech',
+    desc: 'Helping improve speech clarity.',
+  },
+  {
+    title: 'Apraxia of Speech',
+    desc: 'Supporting individuals who have difficulty planning and producing speech movements.',
+  },
+  {
+    title: 'Voice Problems',
+    desc: 'Helping individuals with hoarseness, weak voice or voice strain.',
+  },
+  {
+    title: 'Swallowing Difficulties',
+    desc: 'Helping individuals who experience difficulty swallowing food, liquids or saliva.',
+  },
+  {
+    title: 'Neurological Communication Difficulties',
+    desc: 'Supporting speech and language recovery following neurological conditions.',
+  },
+];
+---
+
+<BaseLayout
+  title="Speech and Language Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Comprehensive Speech and Language Therapy in Rajajinagar, Bengaluru for children and adults—covering speech delay, autism, stammering, OPT, feeding therapy, aphasia, voice, and swallowing rehabilitation."
+  canonicalPath="/services/speech-language-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Speech and Language Therapy', url: '/services/speech-language-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Speech and Language Therapy',
+    description: 'Helping children and adults communicate, connect and develop essential life skills.',
+    url: '/services/speech-language-therapy/',
+    serviceType: 'Speech and Language Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Speech and Language Therapy' },
+    ]}
+    eyebrow="Speech & Language Therapy in Rajajinagar, Bengaluru"
+    title="Speech and Language Therapy"
+    intro="Helping children and adults communicate, connect and develop essential life skills—at our Rajajinagar centre, through home visits, or via online therapy."
+    image="/images/hero-therapy.jpg"
+    imageAlt="Speech therapist working with a child at Swaralaya Speech Therapy and Rehabilitation Centre in Rajajinagar"
+  />
+
+  <!-- 1. Child Speech and Language Therapy -->
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            1. Child Speech and Language Therapy
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-ink-muted">
+            Individualised, parent-inclusive speech and language support for infants, toddlers, children, and adolescents.
+          </p>
+        </div>
+        <a
+          href="/services/child-speech-therapy/"
+          class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
+        >
+          View Child Speech Therapy Page &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {childAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-5">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Specialised Therapy Services -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        2. Specialised Therapy Services
+      </h2>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <article class="rounded-2xl border border-sage-border bg-white p-7 shadow-sm">
+          <h3 class="font-serif text-2xl font-semibold text-teal-deep">
+            Oral Placement Therapy (OPT)
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+            <li>&bull; Supporting oral muscle awareness and movement.</li>
+            <li>&bull; Improving lip, tongue and jaw movements.</li>
+            <li>&bull; Supporting oral placement skills for speech production.</li>
+            <li>&bull; Addressing specific oral-motor difficulties.</li>
+          </ul>
+          <a
+            href="/services/oral-placement-therapy/"
+            class="mt-5 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
+          >
+            Learn More About OPT &rarr;
+          </a>
+        </article>
+
+        <article class="rounded-2xl border border-sage-border bg-white p-7 shadow-sm">
+          <h3 class="font-serif text-2xl font-semibold text-teal-deep">
+            Feeding Therapy
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+            <li>&bull; Supporting children with picky eating and food refusal.</li>
+            <li>&bull; Helping children accept new food textures and tastes.</li>
+            <li>&bull; Improving chewing and oral feeding skills.</li>
+            <li>&bull; Supporting children with difficulty transitioning to age-appropriate foods.</li>
+            <li>&bull; Addressing oral sensory-related feeding difficulties.</li>
+          </ul>
+          <a
+            href="/services/feeding-therapy/"
+            class="mt-5 inline-flex items-center text-sm font-semibold text-leaf-green hover:text-teal-deep"
+          >
+            Learn More About Feeding Therapy &rarr;
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Adult Speech and Language Therapy -->
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            3. Adult Speech and Language Therapy
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-ink-muted">
+            Dedicated speech, language, voice, and swallowing rehabilitation for adults in Bengaluru.
+          </p>
+        </div>
+        <a
+          href="/services/adult-speech-therapy/"
+          class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
+        >
+          View Adult Speech Therapy Page &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {adultAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-5">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA
+    title="Enquire About Speech and Language Therapy"
+    description="Speak with our team in Rajajinagar to discuss a speech, language, oral placement, feeding, or adult rehabilitation consultation—in-centre, at home, or online."
+  />
+</BaseLayout>

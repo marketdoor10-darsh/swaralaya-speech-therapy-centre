@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found | Swaralaya Speech Therapy and Rehabilitation Centre"
+  description="The page you are looking for could not be found. Explore Swaralaya's therapy services in Rajajinagar, Bengaluru."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="py-20 sm:py-28">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <p class="text-sm font-semibold uppercase tracking-widest text-leaf-green">404</p>
+      <h1 class="mt-2 font-serif text-4xl font-bold text-teal-deep sm:text-5xl">
+        Page Not Found
+      </h1>
+      <p class="mt-4 text-base text-ink-muted">
+        The page you requested may have moved or is unavailable. You can return to our homepage, explore our therapy services, or contact us directly on {SITE.phoneDisplay}.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="/"
+          class="rounded-lg bg-leaf-green px-6 py-3 text-sm font-semibold text-white hover:bg-leaf-hover"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/services/"
+          class="rounded-lg border border-teal-deep/25 px-6 py-3 text-sm font-semibold text-teal-deep hover:bg-sage-light"
+        >
+          Explore Services
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="Physiotherapy (Content Pending Confirmation) | Swaralaya Bengaluru"
+  description="Physiotherapy at Swaralaya Speech Therapy and Rehabilitation Centre in Rajajinagar, Bengaluru. Detailed physiotherapy scope is pending confirmation—contact 8861958686 for enquiries."
+  canonicalPath="/services/physiotherapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Physiotherapy', url: '/services/physiotherapy/' },
+  ]}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Physiotherapy' },
+    ]}
+    eyebrow="Multidisciplinary Rehabilitation"
+    title="Physiotherapy"
+    intro="Physiotherapy is part of Swaralaya’s multidisciplinary rehabilitation centre in Rajajinagar, Bengaluru."
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="rounded-2xl border-2 border-dashed border-leaf-green/60 bg-sage-light p-7 sm:p-9">
+        <span class="inline-block rounded-md bg-teal-deep px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+          Draft Structure &middot; Pending Content Confirmation
+        </span>
+        <h2 class="mt-4 font-serif text-3xl font-semibold text-teal-deep">
+          Detailed Physiotherapy Information Forthcoming
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Physiotherapy is included within Swaralaya’s multidisciplinary centre overview. To maintain complete clinical accuracy, specific physiotherapy treatment programmes, age-group focus areas, and clinician details are not published here until confirmed by the centre.
+        </p>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          If you would like to enquire about physiotherapy availability, scheduling, or multidisciplinary rehabilitation at our Rajajinagar centre, please contact us directly on{' '}
+          <a href={SITE.phoneHref} class="font-semibold text-teal-deep underline">{SITE.phoneDisplay}</a>{' '}
+          or via WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA
+    title="Enquire About Multidisciplinary Rehabilitation"
+    description="Call 8861958686 or message us on WhatsApp to confirm physiotherapy availability and scheduling arrangements."
+  />
+</BaseLayout>

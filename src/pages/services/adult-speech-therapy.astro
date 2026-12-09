@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+
+const areas = [
+  {
+    title: 'Speech Difficulties After Stroke',
+    desc: 'Helping individuals regain speech and communication skills.',
+  },
+  {
+    title: 'Aphasia',
+    desc: 'Helping people who have difficulty finding words, understanding language or expressing themselves.',
+  },
+  {
+    title: 'Unclear or Slurred Speech',
+    desc: 'Helping improve speech clarity.',
+  },
+  {
+    title: 'Apraxia of Speech',
+    desc: 'Supporting individuals who have difficulty planning and producing speech movements.',
+  },
+  {
+    title: 'Voice Problems',
+    desc: 'Helping individuals with hoarseness, weak voice or voice strain.',
+  },
+  {
+    title: 'Swallowing Difficulties',
+    desc: 'Helping individuals who experience difficulty swallowing food, liquids or saliva.',
+  },
+  {
+    title: 'Neurological Communication Difficulties',
+    desc: 'Supporting speech and language recovery following neurological conditions.',
+  },
+];
+---
+
+<BaseLayout
+  title="Adult Speech Therapy & Stroke Rehabilitation in Bengaluru | Swaralaya"
+  description="Adult Speech and Language Therapy in Rajajinagar, Bengaluru for post-stroke speech recovery, aphasia, apraxia, slurred speech, voice problems, and swallowing difficulties."
+  canonicalPath="/services/adult-speech-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Speech and Language Therapy', url: '/services/speech-language-therapy/' },
+    { name: 'Adult Speech Therapy', url: '/services/adult-speech-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Adult Speech and Language Therapy',
+    description: 'Speech, language, voice, and swallowing rehabilitation for adults in Bengaluru.',
+    url: '/services/adult-speech-therapy/',
+    serviceType: 'Adult Speech Rehabilitation',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
+      { name: 'Adult Speech Therapy' },
+    ]}
+    eyebrow="Adult Speech & Swallowing Rehabilitation"
+    title="Adult Speech and Language Therapy"
+    intro="Respectful, individualised rehabilitation supporting adults with communication, voice, and swallowing recovery—at our Rajajinagar centre, through home visits, or online."
+    image="/images/adult-rehabilitation.jpg"
+    imageAlt="Adult speech and communication rehabilitation session at Swaralaya in Bengaluru"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        Adult Rehabilitation Areas
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {areas.map((item) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{item.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-xl border border-sage-border bg-sage-light p-6">
+        <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
+          Home-based visits and online rehabilitation sessions are available depending on individual clinical needs. We also coordinate with{' '}
+          <a href="/services/adult-occupational-therapy/" class="font-semibold text-teal-deep underline hover:text-leaf-green">
+            Adult Occupational Therapy
+          </a>{' '}
+          when daily-living or upper-limb support is needed alongside communication care.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Enquire About Adult Speech & Swallowing Therapy" />
+</BaseLayout>

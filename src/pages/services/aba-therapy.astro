@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { ABA_ITEMS } from '../../data/services';
+---
+
+<BaseLayout
+  title="ABA Therapy in Rajajinagar, Bengaluru | Applied Behaviour Analysis at Swaralaya"
+  description="Structured, individualised ABA Therapy in Rajajinagar, Bengaluru helping children with autism and developmental delays build communication, attention, play, and daily living skills."
+  canonicalPath="/services/aba-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
+    { name: 'ABA Therapy', url: '/services/aba-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'ABA Therapy (Applied Behaviour Analysis)',
+    description: 'Structured, individualised therapy to help children develop meaningful everyday skills.',
+    url: '/services/aba-therapy/',
+    serviceType: 'Applied Behaviour Analysis Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
+      { name: 'ABA Therapy' },
+    ]}
+    eyebrow="Applied Behaviour Analysis"
+    title="ABA Therapy (Applied Behaviour Analysis)"
+    intro="Structured, individualised therapy to help children develop meaningful everyday skills—delivered with warmth and active parent collaboration."
+    image="/images/behavioural-therapy.jpg"
+    imageAlt="ABA therapy session with child and parents at Swaralaya in Rajajinagar"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        Skills Developed Through ABA Therapy
+      </h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {ABA_ITEMS.map((item) => (
+          <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
+              &#10003;
+            </span>
+            <p class="text-base text-ink-muted">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/services/behaviour-management/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          Behaviour Management &rarr;
+        </a>
+        <a href="/services/child-speech-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          Child Speech Therapy &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Enquire About ABA Therapy in Bengaluru" />
+</BaseLayout>

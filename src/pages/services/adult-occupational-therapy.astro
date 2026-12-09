@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { ADULT_OT_ITEMS } from '../../data/services';
+---
+
+<BaseLayout
+  title="Adult Occupational Therapy & Stroke Rehabilitation in Bengaluru | Swaralaya"
+  description="Adult Occupational Therapy in Rajajinagar, Bengaluru for daily living independence, hand function, upper limb rehabilitation, balance, and post-stroke neurological recovery."
+  canonicalPath="/services/adult-occupational-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
+    { name: 'Adult Occupational Therapy', url: '/services/adult-occupational-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Adult Occupational Therapy',
+    description: 'Adult upper limb, hand function, balance, and daily-living rehabilitation following stroke and neurological conditions.',
+    url: '/services/adult-occupational-therapy/',
+    serviceType: 'Adult Occupational Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
+      { name: 'Adult Occupational Therapy' },
+    ]}
+    eyebrow="Adult Rehabilitation"
+    title="Adult Occupational Therapy"
+    intro="Supporting adults in regaining functional independence, hand coordination, balance, and confidence in everyday self-care and daily routines."
+    image="/images/adult-rehabilitation.jpg"
+    imageAlt="Adult occupational rehabilitation session at Swaralaya in Bengaluru"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        What Adult Occupational Therapy Covers
+      </h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {ADULT_OT_ITEMS.map((item) => (
+          <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
+              &#10003;
+            </span>
+            <p class="text-base text-ink-muted">{item}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-xl border border-sage-border bg-sage-light p-6">
+        <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
+          Centre-based sessions in Rajajinagar, home visits across nearby Bengaluru areas, and online consultations are available depending on individual needs. See also our{' '}
+          <a href="/services/adult-speech-therapy/" class="font-semibold text-teal-deep underline hover:text-leaf-green">
+            Adult Speech and Language Therapy
+          </a>{' '}
+          services.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Book an Adult Occupational Therapy Consultation" />
+</BaseLayout>

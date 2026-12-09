@@ -1,0 +1,101 @@
+---
+import { ALL_SERVICE_LINKS, SITE } from '../data/site';
+---
+
+<footer class="border-t border-sage-border bg-teal-deep text-white">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-block rounded-xl bg-white p-3.5 shadow-sm">
+          <img
+            src="/images/swaralaya-logo.png"
+            alt="Swaralaya Speech Therapy and Rehabilitation Centre - Progress at Every Age"
+            class="h-16 w-auto object-contain"
+            width="280"
+            height="96"
+            loading="lazy"
+          />
+        </a>
+        <p class="mt-4 font-serif text-lg italic text-sage-soft">
+          {SITE.tagline}
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-white/85">
+          {SITE.altName} is a multidisciplinary therapy centre in Rajajinagar, Bengaluru, offering Speech and Language Therapy, Occupational Therapy, Behavioural Therapy, and multidisciplinary support for children, adolescents, and adults.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={SITE.phoneHref}
+            class="inline-flex items-center gap-2 rounded-lg bg-leaf-green px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-leaf-hover"
+          >
+            Call {SITE.phoneDisplay}
+          </a>
+          <a
+            href={SITE.whatsappEnquiryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+          >
+            WhatsApp Enquiry
+          </a>
+        </div>
+      </div>
+
+      <!-- Therapy Services Links -->
+      <div class="lg:col-span-4">
+        <h2 class="font-serif text-xl font-semibold text-white">Therapy Services</h2>
+        <ul class="mt-4 grid grid-cols-1 gap-2 text-sm text-white/85 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          {ALL_SERVICE_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="hover:text-sage-soft hover:underline transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Location & Service Areas -->
+      <div class="lg:col-span-4">
+        <h2 class="font-serif text-xl font-semibold text-white">Centre Location &amp; Service Areas</h2>
+        <address class="mt-4 not-italic text-sm leading-relaxed text-white/85">
+          <strong class="block font-semibold text-white">{SITE.name}</strong>
+          {SITE.address.street},<br />
+          {SITE.address.locality}, {SITE.address.city},<br />
+          {SITE.address.state} &ndash; {SITE.address.postalCode}, {SITE.address.country}.
+        </address>
+        <p class="mt-3 text-sm text-white/90">
+          Phone: <a href={SITE.phoneHref} class="font-semibold underline hover:text-sage-soft">{SITE.phoneDisplay}</a>
+        </p>
+        <div class="mt-3">
+          <a
+            href={SITE.mapsQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-sage-soft underline hover:text-white"
+          >
+            Get Directions on Google Maps &rarr;
+          </a>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-white/15 bg-white/5 p-4 text-xs leading-relaxed text-white/85">
+          <p class="font-semibold text-sage-soft">Centre Visits, Home Visits &amp; Online Therapy</p>
+          <p class="mt-1">
+            Home-based and online therapy options are available across {SITE.serviceAreas.join(', ')}. Individual service suitability and arrangements can be confirmed with the centre.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/75 sm:flex-row sm:items-center">
+      <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+      <div class="flex flex-wrap gap-5">
+        <a href="/about-us/" class="hover:text-white">About Us</a>
+        <a href="/our-approach/" class="hover:text-white">Our Approach</a>
+        <a href="/contact-us/" class="hover:text-white">Contact Us</a>
+        <a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

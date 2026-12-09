@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+
+const points = [
+  'Supporting oral muscle awareness and movement.',
+  'Improving lip, tongue and jaw movements.',
+  'Supporting oral placement skills for speech production.',
+  'Addressing specific oral-motor difficulties.',
+];
+---
+
+<BaseLayout
+  title="Oral Placement Therapy (OPT) in Rajajinagar, Bengaluru | Swaralaya"
+  description="Oral Placement Therapy (OPT) in Rajajinagar, Bengaluru to support oral muscle awareness, lip, tongue and jaw movements, and speech production."
+  canonicalPath="/services/oral-placement-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Speech and Language Therapy', url: '/services/speech-language-therapy/' },
+    { name: 'Oral Placement Therapy', url: '/services/oral-placement-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Oral Placement Therapy (OPT)',
+    description: 'Targeted oral-motor therapy supporting lip, tongue, and jaw placement for speech production.',
+    url: '/services/oral-placement-therapy/',
+    serviceType: 'Oral Placement Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
+      { name: 'Oral Placement Therapy (OPT)' },
+    ]}
+    eyebrow="Specialised Speech Support"
+    title="Oral Placement Therapy (OPT)"
+    intro="Focused, tactile-based oral-motor support designed to improve oral muscle awareness, coordination, and speech production."
+    image="/images/hero-therapy.jpg"
+    imageAlt="Oral Placement Therapy support at Swaralaya in Rajajinagar, Bengaluru"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        What Oral Placement Therapy Supports
+      </h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {points.map((point) => (
+          <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
+              &#10003;
+            </span>
+            <p class="text-base text-ink-muted">{point}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/services/child-speech-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          Child Speech Therapy &rarr;
+        </a>
+        <a href="/services/feeding-therapy/" class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+          Feeding Therapy &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Enquire About Oral Placement Therapy" />
+</BaseLayout>

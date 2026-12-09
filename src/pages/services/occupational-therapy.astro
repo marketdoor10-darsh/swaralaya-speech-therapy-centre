@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { ADULT_OT_ITEMS, CHILD_OT_SECTIONS } from '../../data/services';
+---
+
+<BaseLayout
+  title="Occupational Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Occupational Therapy in Rajajinagar, Bengaluru for children and adults—sensory integration, fine & gross motor skills, handwriting, toilet training, daily living skills, and post-stroke rehabilitation."
+  canonicalPath="/services/occupational-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Occupational Therapy',
+    description: 'Helping children and adults develop independence, coordination, sensory skills and confidence in everyday activities.',
+    url: '/services/occupational-therapy/',
+    serviceType: 'Occupational Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Occupational Therapy' },
+    ]}
+    eyebrow="Occupational Therapy in Rajajinagar, Bengaluru"
+    title="Occupational Therapy"
+    intro="Helping children develop independence, coordination, sensory skills and confidence in everyday activities—and supporting adults with functional daily-living and neurological rehabilitation."
+    image="/images/occupational-therapy.jpg"
+    imageAlt="Pediatric occupational therapy and sensory integration room at Swaralaya in Rajajinagar"
+  />
+
+  <!-- 1. Child Occupational Therapy -->
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            1. Child Occupational Therapy
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-ink-muted">
+            Structured, child-centred support across sensory regulation, motor coordination, school readiness, and daily self-care.
+          </p>
+        </div>
+        <a
+          href="/services/child-occupational-therapy/"
+          class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
+        >
+          View Child OT Page &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {CHILD_OT_SECTIONS.map((section) => (
+          <article class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{section.title}</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
+              {section.items.map((item) => (
+                <li>&bull; {item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Adult Occupational Therapy -->
+  <section class="border-t border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+            2. Adult Occupational Therapy
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-ink-muted">
+            Practical, goal-oriented rehabilitation helping adults regain confidence and independence in everyday tasks.
+          </p>
+        </div>
+        <a
+          href="/services/adult-occupational-therapy/"
+          class="text-sm font-semibold text-leaf-green underline hover:text-teal-deep"
+        >
+          View Adult OT Page &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ADULT_OT_ITEMS.map((item) => (
+          <div class="flex items-start gap-3 rounded-xl border border-sage-border bg-white p-5">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
+              &#10003;
+            </span>
+            <p class="text-sm leading-relaxed text-ink-muted sm:text-base">{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Book an Occupational Therapy Consultation" />
+</BaseLayout>

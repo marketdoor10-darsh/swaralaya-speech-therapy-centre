@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { CHILD_OT_SECTIONS } from '../../data/services';
+---
+
+<BaseLayout
+  title="Child Occupational Therapy in Rajajinagar, Bengaluru | Sensory & Motor Skills"
+  description="Child Occupational Therapy in Rajajinagar, Bengaluru for sensory integration, fine & gross motor skills, handwriting, toilet training, self-care, play skills, and autism support."
+  canonicalPath="/services/child-occupational-therapy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
+    { name: 'Child Occupational Therapy', url: '/services/child-occupational-therapy/' },
+  ]}
+  serviceSchema={{
+    name: 'Child Occupational Therapy',
+    description: 'Helping children develop sensory regulation, motor skills, handwriting, toilet training, and daily living independence.',
+    url: '/services/child-occupational-therapy/',
+    serviceType: 'Pediatric Occupational Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
+      { name: 'Child Occupational Therapy' },
+    ]}
+    eyebrow="Pediatric Occupational Therapy"
+    title="Child Occupational Therapy"
+    intro="Helping children build sensory regulation, motor coordination, school readiness, toilet training, and everyday self-care independence."
+    image="/images/occupational-therapy.jpg"
+    imageAlt="Pediatric occupational therapy room at Swaralaya in Rajajinagar"
+  />
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+        Key Areas of Child Occupational Therapy
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {CHILD_OT_SECTIONS.map((section) => (
+          <article class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{section.title}</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
+              {section.items.map((item) => (
+                <li>&bull; {item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA title="Enquire About Child Occupational Therapy" />
+</BaseLayout>

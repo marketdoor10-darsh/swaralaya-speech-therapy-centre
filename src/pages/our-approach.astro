@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ServiceCTA from '../components/ServiceCTA.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Our Approach', url: '/our-approach/' },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Initial Enquiry',
+    description:
+      'Your journey begins with a simple conversation. Whether you reach out by phone, WhatsApp, or our enquiry form, we listen to your primary concerns and help identify the most suitable starting consultation—at our Rajajinagar centre, via home visit, or online.',
+  },
+  {
+    number: '02',
+    title: 'Assessment & Understanding Individual Needs',
+    description:
+      'During the initial assessment, our therapist observes communication, sensory, motor, feeding, or behavioural patterns in a calm, supportive setting while discussing developmental history and daily routines with parents, caregivers, or the individual.',
+  },
+  {
+    number: '03',
+    title: 'Individualised Therapy Planning',
+    description:
+      'Every individual learns and responds differently. We design a structured, evidence-based therapy plan tailored to specific strengths, challenges, and meaningful everyday goals—never a one-size-fits-all checklist.',
+  },
+  {
+    number: '04',
+    title: 'Structured Intervention',
+    description:
+      'Sessions are delivered with warmth, patience, and clinical focus. When needed, our speech, occupational, and behavioural disciplines coordinate together so progress in one area reinforces growth in others.',
+  },
+  {
+    number: '05',
+    title: 'Parent & Caregiver Involvement',
+    description:
+      'Therapy is most effective when it continues into daily life. We actively guide and train parents and caregivers with practical strategies and structured home programmes that fit naturally into family routines.',
+  },
+  {
+    number: '06',
+    title: 'Regular Progress Discussions',
+    description:
+      'We hold regular feedback discussions with families and caregivers to review progress, refine goals, and ensure everyone feels informed and supported at every stage.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Approach | Parent-Inclusive & Individualised Therapy at Swaralaya"
+  description="Discover Swaralaya's 6-step therapy journey in Rajajinagar, Bengaluru—from initial enquiry and assessment to individualised intervention, parent training, and progress reviews."
+  canonicalPath="/our-approach/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-sage-light/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Our Approach' }]} />
+      <h1 class="font-serif text-4xl font-bold text-teal-deep sm:text-5xl">
+        Our Approach to Therapy &amp; Rehabilitation
+      </h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-muted">
+        Individualised, evidence-based intervention paired with active parent and caregiver involvement—focused on meaningful skills for everyday life.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {steps.map((step) => (
+          <article class="rounded-2xl border border-sage-border bg-white p-7 shadow-sm">
+            <span class="font-serif text-3xl font-bold text-leaf-green">{step.number}</span>
+            <h2 class="mt-3 font-serif text-2xl font-semibold text-teal-deep">{step.title}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">{step.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-soft/60 p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Respectful, Realistic &amp; Ethical Care
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Every child, adolescent, and adult progresses at their own pace. At Swaralaya, we focus on steady, meaningful functional improvements and transparent communication with families rather than making unrealistic promises or fixed recovery timelines.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA />
+</BaseLayout>

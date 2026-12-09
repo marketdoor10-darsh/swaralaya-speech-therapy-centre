@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* Swaralaya Visiting Card Brand Palette */
+  --color-teal-deep: #07534D;
+  --color-teal-dark: #053E3A;
+  --color-teal-mid: #0C6B63;
+  --color-leaf-green: #69A92F;
+  --color-leaf-hover: #589124;
+  --color-sage-soft: #EAF2D9;
+  --color-sage-light: #F4F8EC;
+  --color-sage-border: #D5E4B8;
+  --color-ink: #172B29;
+  --color-ink-muted: #465B58;
+  --color-cream: #FAFCF7;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    color: var(--color-teal-deep);
+    letter-spacing: -0.01em;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-green);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
