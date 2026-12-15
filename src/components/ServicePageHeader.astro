@@ -26,9 +26,9 @@ const { breadcrumbs, eyebrow, title, intro, image, imageAlt } = Astro.props;
         <h1 class="mt-2 font-serif text-4xl font-bold text-teal-deep sm:text-5xl">
           {title}
         </h1>
-        <p class="mt-4 text-lg leading-relaxed text-ink-muted">
-          {intro}
-        </p>
+      <p class="mt-4 whitespace-pre-line text-lg leading-relaxed text-ink-muted">
+         {intro}
+     </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a
             href={withBase('/contact-us/')}
