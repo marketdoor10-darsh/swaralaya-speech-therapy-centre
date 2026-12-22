@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import ServiceCTA from '../../components/ServiceCTA.astro';
+import { withBase } from '../../data/site';
+
+const whatsappEarlyInterventionHref =
+  'https://wa.me/918861958686?text=Hello%20Swaralaya%20Team%2C%20I%20would%20like%20to%20enquire%20about%20Early%20Intervention%20services.';
+
+const benefitItems = [
+  'Delays in speech and communication',
+  'Delayed developmental milestones',
+  'Difficulties in understanding and learning',
+  'Limited social interaction and play skills',
+  'Fine and gross motor delays',
+  'Sensory processing difficulties',
+  'Delays in self-help and daily living skills',
+  'Developmental concerns associated with autism and other neurodevelopmental conditions',
+];
+
+const focusAreas = [
+  {
+    title: 'Communication Skills',
+    description:
+      'Developing understanding, expression, gestures and functional communication.',
+  },
+  {
+    title: 'Cognitive Development',
+    description:
+      'Strengthening attention, memory, matching, sorting, problem-solving and early learning abilities.',
+  },
+  {
+    title: 'Motor Development',
+    description:
+      'Improving hand skills, coordination, body awareness and functional movement.',
+  },
+  {
+    title: 'Social Development',
+    description:
+      'Encouraging interaction, shared attention, turn-taking, imitation and play skills.',
+  },
+  {
+    title: 'Sensory Development',
+    description:
+      'Supporting sensory awareness and participation in everyday activities.',
+  },
+  {
+    title: 'Self-Help Skills',
+    description:
+      'Promoting independence in feeding, dressing, grooming and other daily routines.',
+  },
+];
+
+const approachItems = [
+  'Developmental assessment',
+  'Structured learning activities',
+  'Play-based stimulation',
+  'Progress monitoring',
+  'Parent guidance',
+];
+
+const relatedServices = [
+  { label: 'Speech and Language Therapy', href: '/services/speech-language-therapy/' },
+  { label: 'Child Speech Therapy', href: '/services/child-speech-therapy/' },
+  { label: 'Child Occupational Therapy', href: '/services/child-occupational-therapy/' },
+  { label: 'Behavioural Therapy', href: '/services/behavioural-therapy/' },
+  { label: 'Physiotherapy', href: '/services/physiotherapy/' },
+];
+---
+
+<BaseLayout
+  title="Early Intervention in Rajajinagar, Bengaluru | Swaralaya"
+  description="Looking for early intervention in Rajajinagar, Bengaluru? Swaralaya provides individualised developmental support for young children, focusing on communication, motor, cognitive, social and self-help skills."
+  canonicalPath="/services/early-intervention/"
+  ogImage="/images/hero-therapy.jpg"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+    { name: 'Early Intervention', url: '/services/early-intervention/' },
+  ]}
+  serviceSchema={{
+    name: 'Early Intervention',
+    description:
+      'Specialised early childhood intervention in Rajajinagar, Bengaluru supporting communication, cognitive, motor, social, sensory, and self-help development for infants and young children.',
+    url: '/services/early-intervention/',
+    serviceType: 'Early Intervention Therapy',
+  }}
+>
+  <ServicePageHeader
+    breadcrumbs={[
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services/' },
+      { name: 'Early Intervention' },
+    ]}
+    eyebrow="Early Support. Stronger Foundations. Brighter Possibilities."
+    title="Early Intervention"
+    intro="Early intervention is a specialised developmental support approach for infants and young children who experience developmental delays or are at risk of developmental difficulties."
+    image="/images/hero-therapy.jpg"
+    imageAlt="Early childhood developmental support session with a therapist and young child at Swaralaya in Rajajinagar, Bengaluru"
+  />
+
+  <section class="bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <!-- Introduction -->
+      <div class="mx-auto max-w-4xl text-center">
+        <span class="inline-block rounded-full bg-sage-light px-4 py-2 text-xs font-semibold tracking-wide text-teal-deep">
+          EARLY CHILDHOOD INTERVENTION
+        </span>
+
+        <h2 class="mt-5 font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Supporting Crucial Early Years of Development
+        </h2>
+
+        <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
+          The early years play an important role in a child’s brain development, communication, learning, movement and social interaction. Providing timely support helps children develop essential skills and reach their individual developmental potential.
+        </p>
+      </div>
+
+      <!-- Who Can Benefit -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
+          Who Can Benefit?
+        </h2>
+
+        <p class="mt-3 text-ink-muted">
+          Early intervention may benefit children experiencing:
+        </p>
+
+        <div class="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {benefitItems.map((item) => (
+            <div class="flex items-start gap-3 rounded-xl border border-sage-border bg-sage-light/40 p-4 shadow-xs">
+              <span class="mt-1 text-leaf-green" aria-hidden="true">●</span>
+              <p class="text-sm leading-relaxed text-ink-muted">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Areas We Focus On -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
+          Areas We Focus On
+        </h2>
+
+        <p class="mt-3 text-ink-muted">
+          Our early developmental support in Rajajinagar, Bengaluru nurtures foundational skills across six key areas:
+        </p>
+
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {focusAreas.map((area, index) => (
+            <article class="rounded-2xl border border-sage-border bg-sage-light/40 p-6 transition-all hover:shadow-md">
+              <span class="text-sm font-semibold text-leaf-green">
+                0{index + 1}
+              </span>
+              <h3 class="mt-3 font-serif text-xl font-semibold text-teal-deep">
+                {area.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                {area.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Our Approach -->
+      <div class="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span class="text-xs font-semibold tracking-widest text-leaf-green">
+            INDIVIDUALISED, CHILD-CENTRED CARE
+          </span>
+
+          <h2 class="mt-3 font-serif text-3xl font-semibold text-teal-deep">
+            Our Approach
+          </h2>
+
+          <p class="mt-4 leading-relaxed text-ink-muted">
+            At Swaralaya, we follow an individualised, child-centred approach based on each child’s developmental needs.
+          </p>
+
+          <p class="mt-4 leading-relaxed text-ink-muted">
+            We work closely with families to encourage the development of skills both during therapy sessions and at home.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-sage-border bg-cream p-6 sm:p-7">
+          <p class="font-serif text-xl font-semibold text-teal-deep">
+            Our intervention includes:
+          </p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {approachItems.map((item) => (
+              <div class="flex items-center gap-3 rounded-xl border border-sage-border bg-white p-4">
+                <span class="text-leaf-green" aria-hidden="true">✓</span>
+                <p class="text-sm font-medium text-ink-muted">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Multidisciplinary Internal Links -->
+      <div class="mt-16 rounded-2xl border border-sage-border bg-sage-light/60 p-7 sm:p-8">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Integrated Multidisciplinary Support
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+          As a child development centre in Rajajinagar, our early intervention programmes coordinate seamlessly with our core therapy departments when specialised focus is helpful:
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2.5">
+          {relatedServices.map((service) => (
+            <li>
+              <a
+                href={withBase(service.href)}
+                class="inline-block rounded-lg border border-teal-deep/20 bg-white px-4 py-2 text-xs font-semibold text-teal-deep transition-colors hover:bg-sage-soft sm:text-sm"
+              >
+                {service.label} &rarr;
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Final Call to Action Banner -->
+      <div class="mt-16 rounded-3xl bg-teal-deep px-6 py-10 text-center sm:px-12 sm:py-14">
+        <span class="text-xs font-semibold tracking-widest text-sage-soft">
+          EARLY SUPPORT &middot; RAJAJINAGAR, BENGALURU
+        </span>
+
+        <h2 class="mt-4 font-serif text-3xl font-semibold text-white sm:text-4xl">
+          Every Child Deserves a Strong Start.
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-white/85">
+          Every child has unique strengths and developmental needs. Early identification and appropriate support can help create a stronger foundation for lifelong learning and independence.
+        </p>
+
+        <p class="mt-5 font-medium text-sage-soft">
+          Take the First Step Towards Your Child’s Development.
+        </p>
+
+        <a
+          href={whatsappEarlyInterventionHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex items-center justify-center rounded-lg bg-leaf-green px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-leaf-hover"
+        >
+          Enquire on WhatsApp &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCTA
+    title="Book an Early Intervention Consultation"
+    description="Speak with our team in Rajajinagar, Bengaluru to arrange a developmental assessment or discuss centre-based, home-based, or online support."
+  />
+</BaseLayout>

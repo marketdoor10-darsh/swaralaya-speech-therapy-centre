@@ -91,7 +91,12 @@ export const NAV_ITEMS: NavItem[] = [
       {
         label: 'Physiotherapy',
         href: '/services/physiotherapy/',
-        description: 'Multidisciplinary support (service details pending confirmation)',
+        description: 'Paediatric, neurodevelopmental & mobility rehabilitation',
+      },
+      {
+        label: 'Early Intervention',
+        href: '/services/early-intervention/',
+        description: 'Early developmental support for infants & young children',
       },
     ],
   },
@@ -112,5 +117,6 @@ export const ALL_SERVICE_LINKS = [
   { label: 'Behavioural Therapy', href: '/services/behavioural-therapy/' },
   { label: 'ABA Therapy', href: '/services/aba-therapy/' },
   { label: 'Behaviour Management', href: '/services/behaviour-management/' },
-  { label: 'Physiotherapy (Draft)', href: '/services/physiotherapy/' },
+  { label: 'Physiotherapy', href: '/services/physiotherapy/' },
+  { label: 'Early Intervention', href: '/services/early-intervention/' },
 ];
