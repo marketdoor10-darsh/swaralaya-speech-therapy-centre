@@ -84,6 +84,11 @@ export const NAV_ITEMS: NavItem[] = [
         description: 'Sensory integration, motor skills, self-care & adult rehab',
       },
       {
+        label: 'Early Intervention',
+        href: '/services/early-intervention/',
+        description: 'Early developmental support for infants & young children',
+      },
+      {
         label: 'Behavioural Therapy',
         href: '/services/behavioural-therapy/',
         description: 'ABA therapy, behaviour management & parent training',
@@ -92,11 +97,6 @@ export const NAV_ITEMS: NavItem[] = [
         label: 'Physiotherapy',
         href: '/services/physiotherapy/',
         description: 'Paediatric, neurodevelopmental & mobility rehabilitation',
-      },
-      {
-        label: 'Early Intervention',
-        href: '/services/early-intervention/',
-        description: 'Early developmental support for infants & young children',
       },
     ],
   },
