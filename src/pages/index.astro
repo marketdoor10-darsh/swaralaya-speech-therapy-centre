@@ -37,8 +37,15 @@ const services = [
     image: '/images/adult-rehabilitation.jpg',
     alt: 'Multidisciplinary rehabilitation support environment at Swaralaya in Bengaluru',
     description:
-      'Part of our multidisciplinary rehabilitation centre in Rajajinagar. Detailed physiotherapy scope is currently being confirmed with our team.',
-    isDraft: true,
+      'Building strength, mobility, balance, coordination, and functional independence for children, adolescents, and adults.',
+  },
+  {
+    title: 'Early Intervention',
+    href: '/services/early-intervention/',
+    image: '/images/hero-therapy.jpg',
+    alt: 'Early childhood developmental support session at Swaralaya in Rajajinagar, Bengaluru',
+    description:
+      'Specialised early developmental support for infants and young children, focusing on communication, cognitive, motor, social, sensory, and self-help skills.',
   },
 ];
 
@@ -235,7 +242,7 @@ const approachSteps = [
         </p>
       </div>
 
-      <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
           <article class="flex flex-col overflow-hidden rounded-xl border border-sage-border bg-white shadow-sm transition-shadow hover:shadow-md">
             <div class="aspect-[16/10] w-full overflow-hidden bg-sage-soft">
