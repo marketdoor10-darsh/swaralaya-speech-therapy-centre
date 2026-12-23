@@ -89,6 +89,9 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.origin}${with
       serviceSchema={serviceSchema}
       faqs={faqs}
     />
+    {canonicalPath === '/' && (
+      <meta name="google-site-verification" content="wcwJSzPexbXy1kAndiSYfIgYmeMzLW28iWbabr0wjc4" />
+    )}
   </head>
   <body class="flex min-h-screen flex-col bg-white text-ink">
     <a
