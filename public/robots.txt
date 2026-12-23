@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marketdoor10-darsh.github.io/swaralaya-speech-therapy-centre/sitemap-index.xml
+Sitemap: https://swaralayaspeechtherapy.com/sitemap-index.xml
