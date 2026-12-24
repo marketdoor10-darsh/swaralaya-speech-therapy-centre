@@ -5,17 +5,20 @@ interface Props {
   heading?: string;
   subheading?: string;
   compact?: boolean;
+  headingTag?: 'h2' | 'h3';
 }
 
 const {
   heading = 'Request an Appointment or Callback',
   subheading = 'Share your basic contact details and preferred therapy mode. Our team will reach out to confirm suitability and scheduling.',
   compact = false,
+  headingTag = 'h3',
 } = Astro.props;
+const HeadingTag = headingTag;
 ---
 
 <div class="rounded-2xl border border-sage-border bg-white p-6 shadow-sm sm:p-8">
-  <h3 class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">{heading}</h3>
+  <HeadingTag class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">{heading}</HeadingTag>
   <p class="mt-2 text-sm leading-relaxed text-ink-muted">{subheading}</p>
 
   <form

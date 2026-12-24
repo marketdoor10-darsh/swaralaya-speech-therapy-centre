@@ -6,14 +6,21 @@ import { SITE } from '../../data/site';
 ---
 
 <BaseLayout
-  title="Physiotherapy (Content Pending Confirmation) | Swaralaya Bengaluru"
-  description="Physiotherapy at Swaralaya Speech Therapy and Rehabilitation Centre in Rajajinagar, Bengaluru. Detailed physiotherapy scope is pending confirmation—contact 8861958686 for enquiries."
+  title="Physiotherapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Physiotherapy in Rajajinagar, Bengaluru at Swaralaya—paediatric, neurodevelopmental, gross motor, balance, coordination, and mobility rehabilitation for children and adults."
   canonicalPath="/services/physiotherapy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
     { name: 'Physiotherapy', url: '/services/physiotherapy/' },
   ]}
+  serviceSchema={{
+    name: 'Physiotherapy',
+    description:
+      'Paediatric and neurodevelopmental physiotherapy in Rajajinagar, Bengaluru focused on movement, strength, balance, coordination, and functional independence.',
+    url: '/services/physiotherapy/',
+    serviceType: 'Physiotherapy',
+  }}
 >
   <ServicePageHeader
     breadcrumbs={[
