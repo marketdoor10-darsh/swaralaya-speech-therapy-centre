@@ -29,18 +29,20 @@ const { title, description, canonicalUrl, breadcrumbs, serviceSchema, faqs } = A
 
 const graph: Record<string, unknown>[] = [
   {
-    '@type': ['MedicalBusiness', 'LocalBusiness'],
+    '@type': 'LocalBusiness',
     '@id': `${SITE.url}/#organization`,
     name: SITE.name,
     alternateName: SITE.altName,
+    description:
+      'Helping Every Individual Communicate, Grow and Thrive. Multidisciplinary speech therapy, occupational therapy, early intervention, behavioural therapy, and physiotherapy centre in Rajajinagar, Bengaluru.',
     slogan: SITE.tagline,
-    url: SITE.url,
+    url: `${SITE.url}/`,
     logo: `${SITE.url}/images/swaralaya-logo.png`,
-    image: `${SITE.url}/images/hero-therapy.jpg`,
+    image: `${SITE.url}/images/speech-therapy-session-swaralaya.jpg`,
     telephone: '+918861958686',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE.address.street,
+      streetAddress: '1st Floor, Polar Bear Ice Cream Building, 155, 19th Main Road, 2nd Block',
       addressLocality: `${SITE.address.locality}, ${SITE.address.city}`,
       addressRegion: SITE.address.state,
       postalCode: SITE.address.postalCode,
@@ -50,30 +52,11 @@ const graph: Record<string, unknown>[] = [
       '@type': 'Place',
       name: `${area}, Bengaluru`,
     })),
-    availableChannel: [
-      {
-        '@type': 'ServiceChannel',
-        name: 'Centre-based therapy',
-        serviceLocation: {
-          '@type': 'Place',
-          name: SITE.name,
-          address: SITE.address.full,
-        },
-      },
-      {
-        '@type': 'ServiceChannel',
-        name: 'Home-based therapy',
-      },
-      {
-        '@type': 'ServiceChannel',
-        name: 'Online therapy',
-      },
-    ],
   },
   {
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
-    url: SITE.url,
+    url: `${SITE.url}/`,
     name: SITE.name,
     publisher: { '@id': `${SITE.url}/#organization` },
   },
@@ -112,6 +95,25 @@ if (serviceSchema) {
       '@type': 'Place',
       name: `${area}, Bengaluru`,
     })),
+    availableChannel: [
+      {
+        '@type': 'ServiceChannel',
+        name: 'Centre-based therapy',
+        serviceLocation: {
+          '@type': 'Place',
+          name: SITE.name,
+          address: '1st Floor, Polar Bear Ice Cream Building, 155, 19th Main Road, 2nd Block, Rajajinagar, Bengaluru, Karnataka 560010, India.',
+        },
+      },
+      {
+        '@type': 'ServiceChannel',
+        name: 'Home-based therapy',
+      },
+      {
+        '@type': 'ServiceChannel',
+        name: 'Online therapy',
+      },
+    ],
   });
 }
 
