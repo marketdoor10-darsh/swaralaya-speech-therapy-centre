@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 
 const whatsappEarlyInterventionHref =
@@ -20,34 +22,95 @@ const benefitItems = [
 
 const focusAreas = [
   {
-    title: 'Communication Skills',
+    title: 'Early Communication & Language',
     description:
-      'Developing understanding, expression, gestures and functional communication.',
+      'Developing early understanding, vocalisations, gestures, first words, and functional communication in everyday routines.',
   },
   {
-    title: 'Cognitive Development',
+    title: 'Cognitive & Play Skills',
     description:
-      'Strengthening attention, memory, matching, sorting, problem-solving and early learning abilities.',
+      'Strengthening attention, memory, matching, sorting, problem-solving, and age-appropriate functional and pretend play.',
   },
   {
     title: 'Motor Development',
     description:
-      'Improving hand skills, coordination, body awareness and functional movement.',
+      'Improving hand skills, fine motor control, body awareness, balance, and functional gross motor movement.',
   },
   {
-    title: 'Social Development',
+    title: 'Social Interaction',
     description:
-      'Encouraging interaction, shared attention, turn-taking, imitation and play skills.',
+      'Encouraging shared attention, eye contact, turn-taking, imitation, and joyful back-and-forth interaction with caregivers and peers.',
   },
   {
-    title: 'Sensory Development',
+    title: 'Adaptive & Daily Living Skills',
     description:
-      'Supporting sensory awareness and participation in everyday activities.',
+      'Promoting early independence and comfort in feeding, dressing, grooming, sensory participation, and daily routines.',
   },
   {
-    title: 'Self-Help Skills',
+    title: 'Parent Coaching',
     description:
-      'Promoting independence in feeding, dressing, grooming and other daily routines.',
+      'Equipping parents and caregivers with practical, everyday play and communication strategies they can use naturally at home.',
+  },
+];
+
+const howEarlyInterventionHelps = [
+  {
+    title: 'Developmental Assessment',
+    description:
+      'We start with a gentle, play-based developmental assessment to understand your child’s current communication, motor, play, sensory, and social skills alongside family observations.',
+  },
+  {
+    title: 'Individualised Goals',
+    description:
+      'Every child’s plan is tailored to their developmental stage, strengths, and family priorities—without a rigid one-size-fits-all checklist.',
+  },
+  {
+    title: 'Play-Based Intervention',
+    description:
+      'Sessions use warm, structured play, everyday toys, and responsive interaction so infants and young children learn naturally without pressure.',
+  },
+  {
+    title: 'Multidisciplinary Coordination',
+    description:
+      'Where appropriate, our speech therapists, occupational therapists, behavioural therapists, and physiotherapists collaborate closely under one centre.',
+  },
+  {
+    title: 'Parent & Caregiver Coaching',
+    description:
+      'Parents are active partners in every step, receiving practical home guidance and regular progress reviews to support everyday routines.',
+  },
+];
+
+const assessmentSigns = [
+  {
+    title: 'Delayed Communication Milestones',
+    description:
+      'Limited babbling, few or no meaningful words as expected for age, or difficulty understanding simple familiar phrases.',
+  },
+  {
+    title: 'Limited Gestures or Interaction',
+    description:
+      'Not pointing, waving, showing objects, or responding consistently when a parent calls their name or engages them.',
+  },
+  {
+    title: 'Difficulty With Play',
+    description:
+      'Trouble exploring toys purposefully, imitating simple play actions, or engaging in back-and-forth turn-taking.',
+  },
+  {
+    title: 'Motor Delays',
+    description:
+      'Challenges with sitting, crawling, walking, balance, reaching, or using fingers to grasp and manipulate small objects.',
+  },
+  {
+    title: 'Difficulty Following Simple Routines',
+    description:
+      'Ongoing distress or difficulty participating in mealtimes, dressing, transitions, or simple everyday requests.',
+  },
+  {
+    title: 'Concerns About Developmental Progress',
+    description:
+      'Any general parent or paediatrician observation that a young child may benefit from a closer developmental look.',
   },
 ];
 
@@ -60,17 +123,46 @@ const approachItems = [
 ];
 
 const relatedServices = [
-  { label: 'Speech and Language Therapy', href: '/services/speech-language-therapy/' },
-  { label: 'Child Speech Therapy', href: '/services/child-speech-therapy/' },
+  { label: 'Child Speech and Language Therapy', href: '/services/child-speech-therapy/' },
   { label: 'Child Occupational Therapy', href: '/services/child-occupational-therapy/' },
   { label: 'Behavioural Therapy', href: '/services/behavioural-therapy/' },
+  { label: 'ABA Therapy', href: '/services/aba-therapy/' },
   { label: 'Physiotherapy', href: '/services/physiotherapy/' },
+  { label: 'Contact Us', href: '/contact-us/' },
+];
+
+const earlyInterventionFaqs: FAQItem[] = [
+  {
+    question: 'When is the ideal time to seek early intervention support?',
+    answer:
+      'If you notice ongoing delays or have questions about your infant or toddler’s communication, play, motor milestones, or social interaction, seeking an early developmental assessment promptly is helpful. Early guidance clarifies whether structured support or simple home strategies are needed.',
+  },
+  {
+    question: 'What happens during an early intervention assessment?',
+    answer:
+      'During an assessment at Swaralaya in Rajajinagar, the therapist observes how your child communicates, plays, moves, and responds to everyday interactions in a calm, child-friendly space while listening carefully to parent observations and routines.',
+  },
+  {
+    question: 'Which developmental areas are supported?',
+    answer:
+      'Early intervention at Swaralaya supports early communication and language, cognitive and play skills, fine and gross motor development, social interaction, sensory comfort, and adaptive daily living skills.',
+  },
+  {
+    question: 'What role do parents play in early intervention?',
+    answer:
+      'Parents and caregivers play a central role. Through hands-on parent coaching, practical home routines, and regular progress discussions, families are supported in nurturing skills naturally during everyday play, meals, and family time.',
+  },
+  {
+    question: 'Are centre-based, home-based or online sessions available?',
+    answer:
+      'Yes. Centre-based sessions at our Rajajinagar centre, home visits across nearby Bengaluru areas, and online parent-coaching sessions are available where clinically appropriate and suited to your child’s needs.',
+  },
 ];
 ---
 
 <BaseLayout
-  title="Early Intervention in Rajajinagar, Bengaluru | Swaralaya"
-  description="Looking for early intervention in Rajajinagar, Bengaluru? Swaralaya provides individualised developmental support for young children, focusing on communication, motor, cognitive, social and self-help skills."
+  title="Early Intervention Centre in Rajajinagar, Bengaluru | Swaralaya"
+  description="Early Intervention Centre in Rajajinagar, Bengaluru offering early developmental support for infants and young children across communication, play, motor, and social skills."
   canonicalPath="/services/early-intervention/"
   ogImage="/images/early-intervention-hero.jpg"
   breadcrumbs={[
@@ -81,10 +173,11 @@ const relatedServices = [
   serviceSchema={{
     name: 'Early Intervention',
     description:
-      'Specialised early childhood intervention in Rajajinagar, Bengaluru supporting communication, cognitive, motor, social, sensory, and self-help development for infants and young children.',
+      'Early Intervention Centre in Rajajinagar, Bengaluru providing individualised developmental support for infants and young children across communication, play, motor, social, and adaptive skills.',
     url: '/services/early-intervention/',
     serviceType: 'Early Intervention Therapy',
   }}
+  faqs={earlyInterventionFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -92,9 +185,9 @@ const relatedServices = [
       { name: 'Services', url: '/services/' },
       { name: 'Early Intervention' },
     ]}
-    eyebrow="Early Support. Stronger Foundations. Brighter Possibilities."
+    eyebrow="Early Intervention Centre in Rajajinagar, Bengaluru"
     title="Early Intervention"
-    intro="Early intervention is a specialised developmental support approach for infants and young children who experience developmental delays or are at risk of developmental difficulties."
+    intro="Early Support. Stronger Foundations. Brighter Possibilities. Early intervention is a specialised developmental support approach for infants and young children who experience developmental delays or are at risk of developmental difficulties."
     image="/images/early-intervention-hero.jpg"
     imageAlt="Young child participating in a hands-on wooden shape-sorting activity with a therapist at Swaralaya in Rajajinagar, Bengaluru"
   />
@@ -136,10 +229,10 @@ const relatedServices = [
         </div>
       </div>
 
-      <!-- Areas We Focus On -->
+      <!-- Key Areas of Early Intervention -->
       <div class="mt-16">
         <h2 class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
-          Areas We Focus On
+          Key Areas of Early Intervention
         </h2>
 
         <p class="mt-3 text-ink-muted">
@@ -159,6 +252,49 @@ const relatedServices = [
                 {area.description}
               </p>
             </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- How Early Intervention Helps -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
+          How Early Intervention Helps
+        </h2>
+        <p class="mt-3 text-ink-muted">
+          Every child’s support plan is paced gently around their developmental readiness and family routines:
+        </p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {howEarlyInterventionHelps.map((step, index) => (
+            <div class="rounded-2xl border border-sage-border bg-cream p-6">
+              <span class="text-sm font-semibold text-leaf-green">
+                0{index + 1}
+              </span>
+              <h3 class="mt-3 font-serif text-xl font-semibold text-teal-deep">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- When Parents May Consider an Assessment -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
+          When Parents May Consider an Assessment
+        </h2>
+        <p class="mt-3 max-w-3xl text-ink-muted">
+          Children develop at their own pace, and not every developmental difference requires therapy. These observations do not independently establish a diagnosis—however, if you notice persistent patterns such as the following, an early developmental assessment can provide reassuring clarity:
+        </p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {assessmentSigns.map((sign) => (
+            <div class="rounded-xl border border-sage-border bg-sage-light/40 p-6">
+              <h3 class="font-serif text-xl font-semibold text-teal-deep">{sign.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sign.description}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -249,6 +385,15 @@ const relatedServices = [
       </div>
     </div>
   </section>
+
+  <!-- Early Intervention FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Early Intervention FAQs"
+      subheading="Clear answers for parents and caregivers considering early developmental support in Rajajinagar, Bengaluru."
+      items={earlyInterventionFaqs}
+    />
+  </div>
 
   <ServiceCTA
     title="Book an Early Intervention Consultation"
