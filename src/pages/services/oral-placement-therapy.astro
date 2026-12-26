@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 
 const points = [
@@ -10,11 +12,112 @@ const points = [
   'Supporting oral placement skills for speech production.',
   'Addressing specific oral-motor difficulties.',
 ];
+
+const keyAreas = [
+  {
+    title: 'Oral Awareness',
+    desc: 'Supporting sensory awareness of the lips, tongue, cheeks, and palate so individuals can feel where articulators belong.',
+  },
+  {
+    title: 'Jaw Stability',
+    desc: 'Developing steady, graded jaw control that provides a stable foundation for clearer speech and comfortable chewing.',
+  },
+  {
+    title: 'Lip Movement',
+    desc: 'Encouraging coordinated lip closure, rounding, and retraction used in bilabial sounds and everyday oral control.',
+  },
+  {
+    title: 'Tongue Movement',
+    desc: 'Supporting tongue elevation, lateralisation, and tip placement needed for specific speech sounds and bolus control.',
+  },
+  {
+    title: 'Speech-Related Oral Placement',
+    desc: 'Bridging tactile and proprioceptive oral placement cues directly into target speech sound production.',
+  },
+  {
+    title: 'Functional Speech Practice',
+    desc: 'Transitioning accurate placement into syllables, words, phrases, and everyday functional communication.',
+  },
+];
+
+const assessmentProcess = [
+  {
+    title: 'Oral-Motor & Speech Assessment',
+    desc: 'A speech-language pathologist evaluates oral-motor structure, jaw stability, lip and tongue mobility, speech sound production, and sensory comfort.',
+  },
+  {
+    title: 'Determining Clinical Suitability',
+    desc: 'Because not every speech sound error involves an oral-motor basis, we first determine whether tactile oral placement cues are clinically appropriate.',
+  },
+  {
+    title: 'Individualised Therapy Goals',
+    desc: 'Goals are tailored to the child or adult’s specific speech clarity, oral-motor, or feeding needs—integrating OPT only where it adds value.',
+  },
+  {
+    title: 'Integrated Tactile & Speech Practice',
+    desc: 'Tactile placement cues are paired directly with speech production and functional communication rather than used as isolated exercises alone.',
+  },
+  {
+    title: 'Caregiver Guidance & Progress Reviews',
+    desc: 'Parents, adults, and caregivers receive clear home-practice guidance and regular progress reviews to track functional speech clarity.',
+  },
+];
+
+const consultObservations = [
+  {
+    title: 'Difficulty Coordinating Lip, Tongue, or Jaw Placement',
+    desc: 'Struggling to find or hold the correct mouth position for specific speech sounds despite verbal or visual cues.',
+  },
+  {
+    title: 'Reduced Oral Sensory Awareness',
+    desc: 'Limited awareness of food or saliva around the mouth, or needing extra tactile feedback to notice tongue and lip position.',
+  },
+  {
+    title: 'Persistent Speech Clarity Challenges',
+    desc: 'Speech sound errors that appear linked to muscle weakness, reduced coordination, or oral-motor planning.',
+  },
+  {
+    title: 'Oral-Motor Feeding Fatigue',
+    desc: 'Tiring quickly while chewing, messy eating, or difficulty moving food efficiently with the tongue.',
+  },
+  {
+    title: 'Adult Neurological Oral-Motor Weakness',
+    desc: 'Reduced lip, tongue, or jaw control following stroke or neurological conditions affecting speech clarity.',
+  },
+];
+
+const optFaqs: FAQItem[] = [
+  {
+    question: 'What is Oral Placement Therapy (OPT)?',
+    answer:
+      'Oral Placement Therapy (OPT) is a tactile-based speech-therapy approach used selectively by speech-language pathologists to help individuals feel and coordinate specific lip, tongue, and jaw positions needed for speech production and oral-motor control.',
+  },
+  {
+    question: 'Who may benefit from Oral Placement Therapy?',
+    answer:
+      'Children or adults whose speech clarity or feeding challenges are linked to specific oral-motor or sensory-placement difficulties—such as reduced jaw stability, tongue placement challenges, or neurological weakness—may benefit when assessment indicates it is appropriate.',
+  },
+  {
+    question: 'What happens during an OPT assessment?',
+    answer:
+      'During an assessment at Swaralaya in Rajajinagar, the speech-language pathologist evaluates oral-motor coordination, speech sound production, and everyday communication or feeding needs to decide whether OPT should be included in an individualised therapy plan.',
+  },
+  {
+    question: 'How does OPT relate to speech therapy?',
+    answer:
+      'OPT is not a standalone replacement for speech therapy, and oral exercises alone do not correct speech difficulties. At Swaralaya, OPT is integrated into broader Speech and Language Therapy—always bridging placement skills directly into meaningful speech and functional communication.',
+  },
+  {
+    question: 'How are parents and caregivers involved?',
+    answer:
+      'Parents and caregivers receive clear demonstrations and safe, practical home-practice guidance alongside regular progress reviews so therapy goals carry naturally into daily routines.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Oral Placement Therapy (OPT) in Rajajinagar, Bengaluru | Swaralaya"
-  description="Oral Placement Therapy (OPT) in Rajajinagar, Bengaluru to support oral muscle awareness, lip, tongue and jaw movements, and speech production."
+  title="Oral Placement Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Oral Placement Therapy in Rajajinagar, Bengaluru supporting oral awareness, jaw stability, lip and tongue movement, speech clarity, and functional communication."
   canonicalPath="/services/oral-placement-therapy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -24,10 +127,12 @@ const points = [
   ]}
   serviceSchema={{
     name: 'Oral Placement Therapy (OPT)',
-    description: 'Targeted oral-motor therapy supporting lip, tongue, and jaw placement for speech production.',
+    description:
+      'Oral Placement Therapy in Rajajinagar, Bengaluru supporting oral awareness, jaw stability, lip and tongue movement, speech clarity, and functional communication.',
     url: '/services/oral-placement-therapy/',
     serviceType: 'Oral Placement Therapy',
   }}
+  faqs={optFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -36,19 +141,38 @@ const points = [
       { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
       { name: 'Oral Placement Therapy (OPT)' },
     ]}
-    eyebrow="Specialised Speech Support"
+    eyebrow="Oral Placement Therapy in Rajajinagar, Bengaluru"
     title="Oral Placement Therapy (OPT)"
-    intro="Focused, tactile-based oral-motor support designed to improve oral muscle awareness, coordination, and speech production."
+    intro="Focused, tactile-based oral-motor support integrated into speech-language therapy to support oral awareness, lip, tongue, and jaw coordination, and functional speech clarity for children and adults."
     image="/images/hero-therapy.jpg"
     imageAlt="Oral Placement Therapy support at Swaralaya in Rajajinagar, Bengaluru"
   />
 
+  <!-- Key Areas of Oral Placement Therapy -->
   <section class="py-14 sm:py-18">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of Oral Placement Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          When assessment indicates an oral-motor component to speech clarity or feeding, OPT targets six foundational areas—always paired with meaningful speech and functional communication practice rather than isolated oral exercises alone:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {keyAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt-14 font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
         What Oral Placement Therapy Supports
       </h2>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
         {points.map((point) => (
           <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
@@ -58,17 +182,92 @@ const points = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-          Child Speech Therapy &rarr;
-        </a>
-        <a href={withBase('/services/feeding-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-          Feeding Therapy &rarr;
-        </a>
+  <!-- How Assessment and Individualised Therapy Planning Work -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Assessment &amp; Individualised Therapy Planning Work
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Not every speech sound error requires OPT. Our speech-language pathologists assess each individual carefully before recommending whether tactile placement support belongs in their plan:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {assessmentProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <!-- When an OPT Assessment May Be Considered -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When an OPT Assessment May Be Considered
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          These observations alone do not establish a diagnosis, and oral exercises alone cannot resolve speech difficulties. However, an oral-motor and speech assessment may be helpful if you notice:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultObservations.map((obs) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{obs.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{obs.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Speech &amp; Feeding Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Explore how Oral Placement Therapy integrates with our broader speech and feeding programmes in Rajajinagar:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Speech Therapy &rarr;
+          </a>
+          <a href={withBase('/services/adult-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Adult Speech Therapy &rarr;
+          </a>
+          <a href={withBase('/services/feeding-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Feeding Therapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oral Placement Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Oral Placement Therapy FAQs"
+      subheading="Clear, evidence-informed answers about Oral Placement Therapy (OPT) at Swaralaya in Rajajinagar, Bengaluru."
+      items={optFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Enquire About Oral Placement Therapy" />
 </BaseLayout>
