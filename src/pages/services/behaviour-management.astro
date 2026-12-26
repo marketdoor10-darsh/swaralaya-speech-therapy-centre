@@ -1,14 +1,119 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
+import { withBase } from '../../data/site';
 import { BEHAVIOURAL_SUBSECTIONS, BEHAVIOUR_MANAGEMENT_ITEMS } from '../../data/services';
+
+const keyAreas = [
+  {
+    title: 'Emotional Regulation',
+    desc: 'Supporting children in recognising feelings, calming their bodies when overwhelmed, and building healthy coping strategies.',
+  },
+  {
+    title: 'Understanding Triggers',
+    desc: 'Looking closely at sensory, communication, or environmental factors that lead to distress—recognising behaviour as a form of communication.',
+  },
+  {
+    title: 'Communication Support',
+    desc: 'Helping children express needs, preferences, and frustration more safely through words, gestures, or visual supports.',
+  },
+  {
+    title: 'Routines & Transitions',
+    desc: 'Creating predictable daily structures and gentle transition cues so changes between activities feel less overwhelming.',
+  },
+  {
+    title: 'Positive Behaviour Support',
+    desc: 'Encouraging constructive, safe behaviours with respectful reinforcement rather than punitive responses.',
+  },
+  {
+    title: 'Developing Adaptive Skills',
+    desc: 'Building everyday patience, flexibility, turn-taking, and self-help skills for calmer participation at home and school.',
+  },
+];
+
+const therapyProcess = [
+  {
+    title: 'Initial Assessment and Observation',
+    desc: 'We begin with a calm, non-judgemental observation of your child’s comfort, communication, and responses while listening closely to family routines.',
+  },
+  {
+    title: 'Identifying Triggers and Patterns',
+    desc: 'Together with parents, we look at when distress or challenging behaviours occur—considering sensory, communication, fatigue, or transition factors.',
+  },
+  {
+    title: 'Individualised Support Plans',
+    desc: 'A tailored, respectful plan is created around your child’s strengths and your family’s everyday priorities.',
+  },
+  {
+    title: 'Positive and Proactive Strategies',
+    desc: 'Therapists use proactive supports, visual predictability, and emotional co-regulation to reduce overwhelm before meltdowns escalate.',
+  },
+  {
+    title: 'Caregiver Guidance with Progress Reviews',
+    desc: 'Parents and caregivers receive practical home strategies and regular progress discussions so support remains consistent across settings.',
+  },
+];
+
+const consultExamples = [
+  {
+    title: 'Frequent Distress or Meltdowns',
+    desc: 'Intense or frequent episodes of crying, shutdown, or overwhelm during everyday situations.',
+  },
+  {
+    title: 'Difficulty With Transitions',
+    desc: 'Strong distress when stopping a preferred activity, leaving home, or moving between daily tasks.',
+  },
+  {
+    title: 'Challenges With Everyday Routines',
+    desc: 'Ongoing friction around mealtimes, bedtime, dressing, or following simple household schedules.',
+  },
+  {
+    title: 'Communication-Related Frustration',
+    desc: 'Acting out, grabbing, or becoming upset when struggling to make needs or feelings understood.',
+  },
+  {
+    title: 'Difficulties Participating in Everyday Activities',
+    desc: 'Finding it hard to join family outings, play with peers, or stay comfortable in classroom settings.',
+  },
+];
+
+const bmFaqs: FAQItem[] = [
+  {
+    question: 'What does behaviour management involve?',
+    answer:
+      'Behaviour management at Swaralaya takes a respectful, supportive approach to understanding why distress or challenging behaviours happen—such as sensory overwhelm, communication frustration, or unpredictable transitions—and helping children build calmer emotional regulation and adaptive skills.',
+  },
+  {
+    question: 'How does a behaviour management assessment work?',
+    answer:
+      'During an assessment in Rajajinagar, the therapist observes your child’s interaction, communication, and sensory comfort, and talks with parents about daily routines and triggers to understand patterns before planning individualised support.',
+  },
+  {
+    question: 'How do parents and caregivers participate?',
+    answer:
+      'Parents and caregivers are closely involved through practical guidance, consistent home-routine strategies, and regular progress reviews so everyone supporting the child feels confident and aligned.',
+  },
+  {
+    question: 'How does behaviour management differ from ABA therapy?',
+    answer:
+      'Behaviour management focuses broadly on understanding triggers, supporting emotional regulation, and building calmer daily routines and proactive caregiver strategies. ABA therapy is one specific, structured teaching methodology within behavioural support; our team recommends whichever approach—or combination—best fits the child.',
+  },
+  {
+    question: 'Are centre-based, home-based or online sessions available?',
+    answer:
+      'Yes. Swaralaya offers centre-based sessions in Rajajinagar, home visits across nearby Bengaluru areas, and online parent-coaching or support sessions where suitable. Suitability is confirmed with our team based on individual needs.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Behaviour Management & Parent Training in Bengaluru | Swaralaya"
-  description="Supportive Behaviour Management in Rajajinagar, Bengaluru for tantrums, meltdowns, emotional regulation, attention skills, and practical parent training."
+  title="Behaviour Management in Rajajinagar, Bengaluru | Swaralaya"
+  description="Behaviour Management in Rajajinagar, Bengaluru supporting emotional regulation, understanding triggers, routines, positive behaviour, and caregiver guidance."
   canonicalPath="/services/behaviour-management/"
+  ogImage="/images/behavioural-therapy.jpg"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
@@ -17,10 +122,12 @@ import { BEHAVIOURAL_SUBSECTIONS, BEHAVIOUR_MANAGEMENT_ITEMS } from '../../data/
   ]}
   serviceSchema={{
     name: 'Behaviour Management',
-    description: 'Supporting children with tantrums, meltdowns, emotional regulation, and positive behaviour patterns.',
+    description:
+      'Respectful Behaviour Management in Rajajinagar, Bengaluru supporting emotional regulation, understanding triggers, calmer routines, positive behaviour, and caregiver guidance.',
     url: '/services/behaviour-management/',
     serviceType: 'Behaviour Management Therapy',
   }}
+  faqs={bmFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -29,19 +136,38 @@ import { BEHAVIOURAL_SUBSECTIONS, BEHAVIOUR_MANAGEMENT_ITEMS } from '../../data/
       { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
       { name: 'Behaviour Management' },
     ]}
-    eyebrow="Positive Behaviour & Emotional Support"
+    eyebrow="Behaviour Management in Rajajinagar, Bengaluru"
     title="Behaviour Management"
-    intro="Helping children build positive behaviour patterns, emotional regulation, and calmer everyday routines—while empowering parents with practical home strategies."
+    intro="Helping children build positive behaviour patterns, emotional regulation, and calmer everyday routines—while empowering parents with respectful, practical home strategies."
     image="/images/behavioural-therapy.jpg"
-    imageAlt="Behaviour management and parent guidance session at Swaralaya in Bengaluru"
+    imageAlt="Behaviour management and parent guidance session at Swaralaya in Rajajinagar, Bengaluru"
   />
 
+  <!-- Key Areas of Behaviour Management -->
   <section class="py-14 sm:py-18">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
-        How Behaviour Management Helps
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of Behaviour Management
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Challenging behaviour is often a child’s way of communicating overwhelm, frustration, or unmet sensory and communication needs—not simply disobedience. Our support focuses on understanding what a child needs and building calmer, safer skills.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {keyAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt-14 font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
+        Areas of Support
       </h2>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
         {BEHAVIOUR_MANAGEMENT_ITEMS.map((item) => (
           <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
@@ -52,7 +178,7 @@ import { BEHAVIOURAL_SUBSECTIONS, BEHAVIOUR_MANAGEMENT_ITEMS } from '../../data/
         ))}
       </div>
 
-      <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         {BEHAVIOURAL_SUBSECTIONS.slice(2).map((sub) => (
           <article class="rounded-2xl border border-sage-border bg-sage-light/70 p-6">
             <h3 class="font-serif text-2xl font-semibold text-teal-deep">{sub.title}</h3>
@@ -66,6 +192,93 @@ import { BEHAVIOURAL_SUBSECTIONS, BEHAVIOUR_MANAGEMENT_ITEMS } from '../../data/
       </div>
     </div>
   </section>
+
+  <!-- How Behaviour Management Helps -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Behaviour Management Helps
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Our process is collaborative and proactive, helping families understand triggers and support steady emotional and behavioural growth.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {therapyProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- When Parents May Consider a Consultation -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When Parents May Consider a Consultation
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          All children experience big feelings at times, and noticing these patterns alone does not establish a diagnosis. When distress or routine challenges begin affecting everyday family life, a supportive consultation can help:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultExamples.map((example) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{example.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{example.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Behaviour support often works alongside communication, sensory, and early developmental services at our Rajajinagar centre:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/aba-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            ABA Therapy &rarr;
+          </a>
+          <a href={withBase('/services/behavioural-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Behavioural Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Early Intervention &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Behaviour Management FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Behaviour Management FAQs"
+      subheading="Answers to common questions from parents and caregivers considering behaviour management in Rajajinagar, Bengaluru."
+      items={bmFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Speak With Us About Behaviour Support" />
 </BaseLayout>
