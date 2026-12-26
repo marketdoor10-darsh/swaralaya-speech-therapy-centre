@@ -1,15 +1,96 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 import { ADULT_OT_ITEMS } from '../../data/services';
+
+const therapyProcess = [
+  {
+    title: 'Functional & Daily-Living Assessment',
+    desc: 'We begin with a respectful evaluation of upper-limb movement, fine motor coordination, grip strength, balance, sensory comfort where relevant, and everyday self-care tasks.',
+  },
+  {
+    title: 'Individualised Rehabilitation Goals',
+    desc: 'Therapy plans are built around each adult’s personal priorities—such as eating, dressing, grooming, writing, household routines, or returning to work activities.',
+  },
+  {
+    title: 'Upper-Limb & Fine Motor Training',
+    desc: 'Structured, graded exercises support arm and hand control, finger dexterity, bilateral coordination, and functional reach for everyday objects.',
+  },
+  {
+    title: 'Daily Routine & Sensory Adaptation',
+    desc: 'Where helpful, therapists suggest practical task pacing, ergonomic adjustments, and sensory-friendly strategies to make daily activities safer and less tiring.',
+  },
+  {
+    title: 'Caregiver Guidance & Progress Reviews',
+    desc: 'Family members and caregivers are involved with practical home-support guidance and regular progress discussions to adjust goals thoughtfully.',
+  },
+];
+
+const consultSigns = [
+  {
+    title: 'Difficulty With Daily Self-Care Activities',
+    desc: 'Needing extra effort or assistance with dressing, bathing, grooming, eating, or managing buttons and utensils.',
+  },
+  {
+    title: 'Reduced Hand Strength or Fine Motor Coordination',
+    desc: 'Trouble holding a pen, opening containers, using a phone, or performing precise finger movements.',
+  },
+  {
+    title: 'Upper-Limb Weakness After Stroke or Injury',
+    desc: 'Stiffness, reduced arm control, or difficulty using both hands together during everyday tasks.',
+  },
+  {
+    title: 'Balance or Functional Mobility Challenges',
+    desc: 'Feeling unsteady while standing, transferring, reaching, or moving safely around home routines.',
+  },
+  {
+    title: 'Sensory Sensitivities or Everyday Fatigue',
+    desc: 'Heightened sensitivity to touch, movement, or busy environments that interferes with comfortable daily participation.',
+  },
+  {
+    title: 'Need for Home or Routine Adaptations',
+    desc: 'Wanting practical, structured strategies to support greater functional independence at home.',
+  },
+];
+
+const adultOtFaqs: FAQItem[] = [
+  {
+    question: 'What does adult occupational therapy focus on?',
+    answer:
+      'Adult occupational therapy focuses on helping individuals build or regain practical skills for everyday life—including upper-limb function, fine motor coordination, balance during daily tasks, sensory comfort where relevant, and self-care activities such as dressing, eating, and grooming.',
+  },
+  {
+    question: 'What happens during an adult occupational therapy assessment?',
+    answer:
+      'During an assessment at Swaralaya in Rajajinagar, the occupational therapist evaluates hand and arm function, coordination, functional mobility, and daily-living needs while discussing the individual’s medical context and personal goals.',
+  },
+  {
+    question: 'Can occupational therapy support adults after a stroke or neurological condition?',
+    answer:
+      'Yes. Occupational therapy is an important part of post-stroke and neurological rehabilitation, helping individuals practise purposeful upper-limb movements, hand coordination, and everyday self-care routines at a pace suited to their abilities.',
+  },
+  {
+    question: 'Are home visits or online occupational therapy sessions available?',
+    answer:
+      'Yes. Centre-based sessions in Rajajinagar, home visits across nearby Bengaluru neighbourhoods, and online consultations are available. Suitability for home or online sessions is confirmed based on individual clinical needs and safety.',
+  },
+  {
+    question: 'How can adults or caregivers book an appointment in Rajajinagar?',
+    answer:
+      'You can call 8861958686, message us on WhatsApp at +91 8861958686, or submit an enquiry through our Contact Us page to schedule a consultation at our Rajajinagar centre.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Adult Occupational Therapy in Bengaluru | Swaralaya"
-  description="Adult Occupational Therapy in Rajajinagar, Bengaluru for daily living independence, hand function, upper-limb rehab, balance, and post-stroke neurological recovery."
+  title="Adult Occupational Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Adult Occupational Therapy in Rajajinagar, Bengaluru for daily living independence, upper-limb function, fine motor coordination, balance, and rehabilitation."
   canonicalPath="/services/adult-occupational-therapy/"
+  ogImage="/images/adult-rehabilitation.jpg"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
@@ -18,10 +99,11 @@ import { ADULT_OT_ITEMS } from '../../data/services';
   ]}
   serviceSchema={{
     name: 'Adult Occupational Therapy',
-    description: 'Adult upper limb, hand function, balance, and daily-living rehabilitation following stroke and neurological conditions.',
+    description: 'Adult Occupational Therapy in Rajajinagar, Bengaluru supporting upper-limb function, fine motor coordination, balance, and daily living independence.',
     url: '/services/adult-occupational-therapy/',
     serviceType: 'Adult Occupational Therapy',
   }}
+  faqs={adultOtFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -30,19 +112,24 @@ import { ADULT_OT_ITEMS } from '../../data/services';
       { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
       { name: 'Adult Occupational Therapy' },
     ]}
-    eyebrow="Adult Rehabilitation"
+    eyebrow="Adult Occupational Therapy in Rajajinagar, Bengaluru"
     title="Adult Occupational Therapy"
-    intro="Supporting adults in regaining functional independence, hand coordination, balance, and confidence in everyday self-care and daily routines."
+    intro="Supporting adults in building functional independence, upper-limb strength, fine motor coordination, balance, and confidence in everyday self-care and daily routines."
     image="/images/adult-rehabilitation.jpg"
-    imageAlt="Adult occupational rehabilitation session at Swaralaya in Bengaluru"
+    imageAlt="Adult occupational therapy and upper-limb rehabilitation session at Swaralaya in Rajajinagar, Bengaluru"
   />
 
   <section class="py-14 sm:py-18">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
-        What Adult Occupational Therapy Covers
-      </h2>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          What Adult Occupational Therapy Covers
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Our adult occupational therapy in Rajajinagar supports everyday functional independence—addressing daily living activities, upper-limb function, fine motor coordination, balance, and sensory needs where relevant.
+        </p>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {ADULT_OT_ITEMS.map((item) => (
           <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
@@ -52,18 +139,95 @@ import { ADULT_OT_ITEMS } from '../../data/services';
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="mt-10 rounded-xl border border-sage-border bg-sage-light p-6">
-        <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
-          Centre-based sessions in Rajajinagar, home visits across nearby Bengaluru areas, and online consultations are available depending on individual needs. See also our{' '}
-          <a href={withBase('/services/adult-speech-therapy/')} class="font-semibold text-teal-deep underline hover:text-leaf-green">
-            Adult Speech and Language Therapy
-          </a>{' '}
-          services.
+  <!-- How Adult Occupational Therapy Assessment & Planning Work -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Adult Occupational Therapy Assessment &amp; Planning Work
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Every rehabilitation programme is shaped around the individual’s abilities, home environment, and practical goals for daily life.
         </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {therapyProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <!-- When an Adult May Consider an Occupational Therapy Consultation -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When an Adult May Consider an Occupational Therapy Consultation
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Adults or caregivers often consider an occupational therapy consultation when everyday tasks become more challenging due to injury, stroke, or neurological changes:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultSigns.map((sign) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{sign.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sign.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 rounded-xl border border-teal-deep/20 bg-sage-soft/70 p-5 sm:p-6">
+        <p class="text-sm leading-relaxed text-teal-deep sm:text-base">
+          <strong>Important note:</strong> Sudden weakness on one side of the body, sudden loss of balance, or abrupt changes in speech require <strong>urgent medical attention</strong>—do not wait for a routine rehabilitation appointment.
+        </p>
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Centre-based sessions in Rajajinagar, home visits across nearby Bengaluru areas, and online consultations are available depending on individual needs. Explore coordinated care across our team:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/adult-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Adult Speech Therapy &rarr;
+          </a>
+          <a href={withBase('/services/physiotherapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Physiotherapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adult Occupational Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Adult Occupational Therapy FAQs"
+      subheading="Clear answers for adults, family members, and caregivers considering occupational therapy in Rajajinagar, Bengaluru."
+      items={adultOtFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Book an Adult Occupational Therapy Consultation" />
 </BaseLayout>
