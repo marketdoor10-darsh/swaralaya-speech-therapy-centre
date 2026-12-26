@@ -1,14 +1,96 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { CHILD_OT_SECTIONS } from '../../data/services';
+import { withBase } from '../../data/site';
+
+const therapyProcess = [
+  {
+    title: 'Occupational Therapy Assessment',
+    desc: 'Every child starts with a calm, play-based observation of sensory responses, fine and gross motor coordination, hand use, attention during activities, and daily self-care routines alongside parent input.',
+  },
+  {
+    title: 'Individualised Therapy Goals',
+    desc: 'Your occupational therapist for children develops practical, age-appropriate goals tailored to your child’s strengths, comfort level, and everyday family and school routines.',
+  },
+  {
+    title: 'Sensory & Motor Skill-Building',
+    desc: 'Structured, engaging activities support sensory processing, balance, body awareness, and fine motor skills development such as grasp, cutting, and pre-writing control.',
+  },
+  {
+    title: 'Activities of Daily Living for Children',
+    desc: 'Therapy focuses on meaningful everyday participation—including eating independently, dressing, grooming, toileting habits, and classroom readiness.',
+  },
+  {
+    title: 'Parent & Caregiver Involvement',
+    desc: 'Parents and caregivers are guided on practical home strategies, sensory-friendly routines, and play activities so progress continues naturally outside the clinic.',
+  },
+];
+
+const consultSigns = [
+  {
+    title: 'Sensory Sensitivities or Seeking',
+    desc: 'Strong reactions to everyday sounds, textures, lights, or messy play, or constantly seeking movement, jumping, and crashing.',
+  },
+  {
+    title: 'Fine Motor & Handwriting Challenges',
+    desc: 'Difficulty holding a pencil, using spoons or scissors, buttoning clothes, or tiring quickly during drawing and writing tasks.',
+  },
+  {
+    title: 'Gross Motor & Coordination Delays',
+    desc: 'Frequent tripping, difficulty balancing, climbing stairs, catching a ball, or planning unfamiliar body movements.',
+  },
+  {
+    title: 'Daily Self-Care & Toileting Delays',
+    desc: 'Needing extra support with feeding, dressing, brushing, or developing regular, comfortable toileting habits.',
+  },
+  {
+    title: 'Attention & Play Participation',
+    desc: 'Finding it hard to stay engaged in age-appropriate play, follow multi-step tasks, or sit comfortably for tabletop activities.',
+  },
+  {
+    title: 'School Readiness & Classroom Routines',
+    desc: 'Challenges with sitting tolerance, visual-motor copying, or transitioning smoothly between activities in preschool or school.',
+  },
+];
+
+const childOtFaqs: FAQItem[] = [
+  {
+    question: 'When may a child benefit from occupational therapy?',
+    answer:
+      'A child may benefit from paediatric occupational therapy if they experience ongoing challenges with sensory processing, fine motor skills such as pencil grip or utensil use, gross motor coordination, play skills, attention during everyday tasks, or self-care routines like dressing and toileting. An assessment helps clarify whether structured support would be helpful.',
+  },
+  {
+    question: 'What happens during a child occupational therapy assessment?',
+    answer:
+      'During an assessment at Swaralaya in Rajajinagar, the occupational therapist observes how your child moves, uses their hands, responds to sensory input, plays, and participates in everyday activities while discussing your observations and priorities as a parent.',
+  },
+  {
+    question: 'Does occupational therapy help with sensory processing difficulties?',
+    answer:
+      'Yes. Sensory processing support for children is a core part of child occupational therapy. Sessions use structured, gentle sensory-integration activities to help children regulate their responses to touch, sound, movement, and visual input in everyday environments.',
+  },
+  {
+    question: 'How do parents and caregivers participate in therapy?',
+    answer:
+      'Parents and caregivers are closely involved at Swaralaya through regular feedback, practical home-programme ideas, and guidance on adapting daily routines—helping children carry new skills into home and school life.',
+  },
+  {
+    question: 'Where is Swaralaya located, and are appointments available in Rajajinagar?',
+    answer:
+      'Swaralaya Speech Therapy and Rehabilitation Centre is located at 1st Floor, Polar Bear Ice Cream Building, 155, 19th Main Road, 2nd Block, Rajajinagar, Bengaluru, Karnataka 560010. Centre-based appointments, as well as home visits across nearby Bengaluru areas and online consultations where suitable, can be arranged by contacting our team.',
+  },
+];
 ---
 
 <BaseLayout
   title="Child Occupational Therapy in Rajajinagar, Bengaluru | Swaralaya"
-  description="Child Occupational Therapy in Rajajinagar, Bengaluru for sensory integration, fine & gross motor skills, handwriting, toilet training, self-care, and autism support."
+  description="Child Occupational Therapy in Rajajinagar, Bengaluru supporting sensory processing, fine and gross motor skills, handwriting, play, and daily living independence."
   canonicalPath="/services/child-occupational-therapy/"
+  ogImage="/images/occupational-therapy.jpg"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
@@ -17,10 +99,11 @@ import { CHILD_OT_SECTIONS } from '../../data/services';
   ]}
   serviceSchema={{
     name: 'Child Occupational Therapy',
-    description: 'Helping children develop sensory regulation, motor skills, handwriting, toilet training, and daily living independence.',
+    description: 'Paediatric occupational therapy in Rajajinagar, Bengaluru helping children develop sensory regulation, fine and gross motor skills, play, and daily living independence.',
     url: '/services/child-occupational-therapy/',
     serviceType: 'Pediatric Occupational Therapy',
   }}
+  faqs={childOtFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -29,18 +112,23 @@ import { CHILD_OT_SECTIONS } from '../../data/services';
       { name: 'Occupational Therapy', url: '/services/occupational-therapy/' },
       { name: 'Child Occupational Therapy' },
     ]}
-    eyebrow="Pediatric Occupational Therapy"
+    eyebrow="Child Occupational Therapy in Rajajinagar, Bengaluru"
     title="Child Occupational Therapy"
-    intro="Helping children build sensory regulation, motor coordination, school readiness, toilet training, and everyday self-care independence."
+    intro="Paediatric occupational therapy in Bengaluru helping children build sensory regulation, fine and gross motor coordination, school readiness, play skills, and everyday self-care independence."
     image="/images/occupational-therapy.jpg"
-    imageAlt="Pediatric occupational therapy room at Swaralaya in Rajajinagar"
+    imageAlt="Pediatric occupational therapy and sensory integration room at Swaralaya in Rajajinagar, Bengaluru"
   />
 
   <section class="py-14 sm:py-18">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
-        Key Areas of Child Occupational Therapy
-      </h2>
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of Child Occupational Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Child occupational therapy focuses on helping children participate more comfortably and independently in their daily “occupations”—playing, learning, moving, and caring for themselves at home and school.
+        </p>
+      </div>
       <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {CHILD_OT_SECTIONS.map((section) => (
           <article class="rounded-xl border border-sage-border bg-cream p-6">
@@ -55,6 +143,90 @@ import { CHILD_OT_SECTIONS } from '../../data/services';
       </div>
     </div>
   </section>
+
+  <!-- How Child Occupational Therapy Helps -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Child Occupational Therapy Helps
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          From sensory processing support for children to fine motor skills development and daily self-care routines, every session is tailored to your child’s pace and developmental needs.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {therapyProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- When Parents May Consider an Occupational Therapy Consultation -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When Parents May Consider an Occupational Therapy Consultation
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Every child develops skills at their own pace, and noticing one or more of these patterns does not diagnose a condition or mean every child needs therapy. If you have questions about your child’s everyday participation, an occupational therapy consultation can offer clear, practical guidance:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultSigns.map((sign) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{sign.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sign.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Depending on your child’s needs, occupational therapy often works alongside our other developmental services in Rajajinagar:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Speech Therapy &rarr;
+          </a>
+          <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Early Intervention &rarr;
+          </a>
+          <a href={withBase('/services/behavioural-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Behavioural Therapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Child Occupational Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Child Occupational Therapy FAQs"
+      subheading="Answers to common questions from parents considering paediatric occupational therapy in Rajajinagar, Bengaluru."
+      items={childOtFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Enquire About Child Occupational Therapy" />
 </BaseLayout>
