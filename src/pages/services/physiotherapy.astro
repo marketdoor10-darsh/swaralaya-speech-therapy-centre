@@ -1,13 +1,120 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
-import { SITE } from '../../data/site';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
+import { withBase } from '../../data/site';
+
+const keyAreas = [
+  {
+    title: 'Mobility & Movement',
+    desc: 'Supporting smoother, safer transitions such as sitting, standing, walking, and everyday functional movement.',
+  },
+  {
+    title: 'Strength & Endurance',
+    desc: 'Building muscle strength, stamina, and muscular control through graded, age-appropriate exercises.',
+  },
+  {
+    title: 'Balance & Coordination',
+    desc: 'Improving postural stability, body awareness, and coordinated movement during daily routines.',
+  },
+  {
+    title: 'Posture',
+    desc: 'Addressing postural alignment and core stability to support comfortable sitting, standing, and participation.',
+  },
+  {
+    title: 'Functional Independence',
+    desc: 'Practising practical movement skills that help individuals participate more confidently at home, school, or work.',
+  },
+  {
+    title: 'Age-Appropriate Rehabilitation',
+    desc: 'Tailored programmes adapted for infants and children, adolescents, and adults across different stages of life.',
+  },
+];
+
+const howPhysioHelps = [
+  {
+    title: 'Initial Assessment',
+    desc: 'We begin with a respectful evaluation of movement patterns, muscle strength, balance, posture, and everyday mobility needs.',
+  },
+  {
+    title: 'Individualised Rehabilitation Goals',
+    desc: 'Goals are shaped around the person’s age, daily environment, and practical movement priorities—never a generic routine.',
+  },
+  {
+    title: 'Therapeutic Exercises and Movement Training',
+    desc: 'Structured, guided exercises support strength, flexibility, joint control, and safer movement mechanics.',
+  },
+  {
+    title: 'Functional Activities',
+    desc: 'Sessions connect exercises to real-life tasks such as play-based motor milestones for children or walking and transfers for adults.',
+  },
+  {
+    title: 'Caregiver Guidance with Progress Reviews',
+    desc: 'Families and caregivers receive practical home-activity guidance and regular progress discussions to adjust goals thoughtfully.',
+  },
+];
+
+const consultSigns = [
+  {
+    title: 'Difficulty Walking or Moving',
+    desc: 'Struggling with walking patterns, climbing stairs, getting up from chairs, or moving comfortably around the home.',
+  },
+  {
+    title: 'Reduced Strength',
+    desc: 'Noticeable muscle weakness, fatigue during routine movement, or difficulty maintaining upright posture.',
+  },
+  {
+    title: 'Balance Difficulties',
+    desc: 'Frequent unsteadiness, tripping, or needing extra support while standing, turning, or walking.',
+  },
+  {
+    title: 'Recovery After Injury or Surgery',
+    desc: 'Stiffness, reduced mobility, or rebuilding functional movement following an orthopaedic injury or surgical recovery.',
+  },
+  {
+    title: 'Mobility Limitations',
+    desc: 'Restricted joint movement or coordination challenges that affect everyday comfort and independence.',
+  },
+  {
+    title: 'Developmental Motor Challenges in Children',
+    desc: 'Delayed gross motor milestones such as sitting, crawling, standing, or running, or low/high muscle tone.',
+  },
+];
+
+const physioFaqs: FAQItem[] = [
+  {
+    question: 'Who can benefit from physiotherapy at Swaralaya?',
+    answer:
+      'Physiotherapy at Swaralaya supports children with developmental motor delays or muscle tone differences, adolescents needing movement and posture support, and adults working on strength, balance, gait, or post-injury and neurological mobility.',
+  },
+  {
+    question: 'What happens during a physiotherapy assessment?',
+    answer:
+      'During an initial assessment in Rajajinagar, the physiotherapist observes posture, joint movement, muscle strength, balance, and functional mobility while discussing your medical context and daily movement goals.',
+  },
+  {
+    question: 'Are both children and adults supported?',
+    answer:
+      'Yes. In keeping with Swaralaya’s “Progress at Every Age” approach, we provide age-appropriate physiotherapy for infants, children, adolescents, and adults.',
+  },
+  {
+    question: 'How are physiotherapy plans individualised?',
+    answer:
+      'Each plan is designed around assessment findings, comfort level, and everyday goals—combining play-based gross motor activities for children or targeted strengthening, balance, and mobility training for adolescents and adults.',
+  },
+  {
+    question: 'Are centre-based and home-based appointments available?',
+    answer:
+      'Yes. Centre-based physiotherapy appointments are available at our Rajajinagar centre, and home visits across nearby Bengaluru neighbourhoods can be arranged depending on individual clinical needs and scheduling.',
+  },
+];
 ---
 
 <BaseLayout
   title="Physiotherapy in Rajajinagar, Bengaluru | Swaralaya"
-  description="Physiotherapy in Rajajinagar, Bengaluru at Swaralaya—paediatric, neurodevelopmental, gross motor, balance, coordination, and mobility rehabilitation for children and adults."
+  description="Physiotherapy in Rajajinagar, Bengaluru at Swaralaya—supporting movement, strength, balance, coordination, and mobility for children, adolescents, and adults."
   canonicalPath="/services/physiotherapy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -17,10 +124,11 @@ import { SITE } from '../../data/site';
   serviceSchema={{
     name: 'Physiotherapy',
     description:
-      'Paediatric and neurodevelopmental physiotherapy in Rajajinagar, Bengaluru focused on movement, strength, balance, coordination, and functional independence.',
+      'Physiotherapy in Rajajinagar, Bengaluru supporting mobility, strength, balance, posture, and functional independence for children, adolescents, and adults.',
     url: '/services/physiotherapy/',
     serviceType: 'Physiotherapy',
   }}
+  faqs={physioFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -28,193 +136,290 @@ import { SITE } from '../../data/site';
       { name: 'Services', url: '/services/' },
       { name: 'Physiotherapy' },
     ]}
-    eyebrow="Multidisciplinary Rehabilitation"
+    eyebrow="Physiotherapy in Rajajinagar, Bengaluru"
     title="Physiotherapy"
-    intro="Physiotherapy is part of Swaralaya’s multidisciplinary rehabilitation centre in Rajajinagar, Bengaluru."
+    intro="Age-appropriate physiotherapy at Swaralaya’s multidisciplinary rehabilitation centre in Rajajinagar, Bengaluru—supporting movement, strength, balance, posture, and functional independence for children, adolescents, and adults."
   />
 
- 
-<section class="py-14 sm:py-20 bg-white">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6">
-
-    <!-- Introduction -->
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block rounded-full bg-sage-light px-4 py-2 text-xs font-semibold tracking-wide text-teal-deep">
-        PHYSIOTHERAPY SERVICES
-      </span>
-
-      <h2 class="mt-5 font-serif text-3xl sm:text-4xl font-semibold text-teal-deep">
-        Building Strength, Mobility and Independence
-      </h2>
-
-      <p class="mt-5 text-base sm:text-lg leading-relaxed text-ink-muted">
-        At Swaralaya Speech Therapy and Rehabilitation Centre, our
-        physiotherapy services focus on improving movement, strength,
-        balance, coordination and functional independence in children,
-        adolescents and adults.
-      </p>
-
-      <p class="mt-4 text-base leading-relaxed text-ink-muted">
-        Our goal is to help individuals develop their physical abilities,
-        overcome movement challenges and participate more confidently
-        in everyday activities through structured, individualised
-        physiotherapy programmes.
-      </p>
-    </div>
-
-    <!-- Conditions We Support -->
-    <div class="mt-16">
-      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
-        Conditions We Support
-      </h2>
-
-      <p class="mt-3 text-ink-muted">
-        We provide physiotherapy support for individuals experiencing:
-      </p>
-
-      <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          'Developmental delays and delayed motor milestones',
-          'Poor muscle tone (Hypotonia)',
-          'Increased muscle tone and stiffness (Hypertonia)',
-          'Cerebral Palsy',
-          'Neuromuscular conditions',
-          'Gross motor delays',
-          'Balance and coordination difficulties',
-          'Walking and gait abnormalities',
-          'Postural difficulties',
-          'Muscle weakness',
-          'Physical disabilities',
-          'Difficulty with mobility and functional movements'
-        ].map((item) => (
-          <div class="flex items-start gap-3 rounded-xl border border-sage-border bg-sage-light/40 p-4">
-            <span class="mt-1 text-leaf-green">●</span>
-            <p class="text-sm leading-relaxed text-ink-muted">{item}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Physiotherapy Services -->
-    <div class="mt-16">
-      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
-        Our Physiotherapy Services
-      </h2>
-
-      <p class="mt-3 text-ink-muted">
-        Our physiotherapy programmes address individual movement,
-        developmental and functional needs through structured therapy.
-      </p>
-
-      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          {
-            title: 'Paediatric Physiotherapy',
-            description: 'Supporting children in developing age-appropriate motor skills, strength, balance, coordination and physical independence.'
-          },
-          {
-            title: 'Neurodevelopmental Physiotherapy',
-            description: 'Helping individuals with neurological and developmental conditions improve movement patterns, posture, motor control and functional abilities.'
-          },
-          {
-            title: 'Gross Motor Skill Development',
-            description: 'Working on essential movement skills such as crawling, sitting, standing, walking, jumping, climbing and running.'
-          },
-          {
-            title: 'Balance and Coordination Training',
-            description: 'Activities designed to improve body awareness, postural stability, balance and coordinated movements.'
-          },
-          {
-            title: 'Strengthening and Muscle Tone Management',
-            description: 'Individualised exercises to improve muscle strength, endurance, flexibility and functional movement.'
-          },
-          {
-            title: 'Gait and Mobility Training',
-            description: 'Supporting individuals in improving walking patterns, mobility, stability and movement efficiency.'
-          }
-        ].map((service, index) => (
-          <div class="rounded-2xl border border-sage-border bg-sage-light/40 p-6 transition-all hover:shadow-md">
-            <span class="text-sm font-semibold text-leaf-green">
-              0{index + 1}
-            </span>
-            <h3 class="mt-3 font-serif text-xl font-semibold text-teal-deep">
-              {service.title}
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              {service.description}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Our Approach -->
-    <div class="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div>
-        <span class="text-xs font-semibold tracking-widest text-leaf-green">
-          INDIVIDUALISED CARE
+  <section class="py-14 sm:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <!-- Introduction -->
+      <div class="max-w-4xl mx-auto text-center">
+        <span class="inline-block rounded-full bg-sage-light px-4 py-2 text-xs font-semibold tracking-wide text-teal-deep">
+          PHYSIOTHERAPY SERVICES
         </span>
 
-        <h2 class="mt-3 font-serif text-3xl font-semibold text-teal-deep">
-          Our Approach to Physiotherapy
+        <h2 class="mt-5 font-serif text-3xl sm:text-4xl font-semibold text-teal-deep">
+          Building Strength, Mobility and Independence
         </h2>
 
-        <p class="mt-4 leading-relaxed text-ink-muted">
-          At Swaralaya, every individual receives an assessment-based
-          therapy plan tailored to their abilities and needs.
-          We focus on meaningful progress through consistent therapy,
-          individual attention and family involvement.
+        <p class="mt-5 text-base sm:text-lg leading-relaxed text-ink-muted">
+          At Swaralaya Speech Therapy and Rehabilitation Centre, our
+          physiotherapy services focus on improving movement, strength,
+          balance, coordination and functional independence in children,
+          adolescents and adults.
+        </p>
+
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">
+          Our goal is to help individuals develop their physical abilities,
+          overcome movement challenges and participate more confidently
+          in everyday activities through structured, individualised
+          physiotherapy programmes.
         </p>
       </div>
 
-      <div class="grid gap-3 sm:grid-cols-2">
-        {[
-          'Individualised therapy programmes',
-          'Functional and play-based activities',
-          'Structured motor skill development',
-          'Age-appropriate therapeutic exercises',
-          'Regular progress monitoring',
-          'Family and caregiver guidance'
-        ].map((item) => (
-          <div class="flex items-center gap-3 rounded-xl border border-sage-border bg-white p-4">
-            <span class="text-leaf-green">✓</span>
-            <p class="text-sm text-ink-muted">{item}</p>
-          </div>
-        ))}
+      <!-- Key Areas of Physiotherapy -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
+          Key Areas of Physiotherapy
+        </h2>
+        <p class="mt-3 text-ink-muted">
+          Our physiotherapy support in Rajajinagar focuses on six interconnected areas of physical function:
+        </p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {keyAreas.map((area) => (
+            <div class="rounded-xl border border-sage-border bg-cream p-6">
+              <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Conditions We Support -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
+          Conditions We Support
+        </h2>
+
+        <p class="mt-3 text-ink-muted">
+          We provide physiotherapy support for individuals experiencing:
+        </p>
+
+        <div class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            'Developmental delays and delayed motor milestones',
+            'Poor muscle tone (Hypotonia)',
+            'Increased muscle tone and stiffness (Hypertonia)',
+            'Cerebral Palsy',
+            'Neuromuscular conditions',
+            'Gross motor delays',
+            'Balance and coordination difficulties',
+            'Walking and gait abnormalities',
+            'Postural difficulties',
+            'Muscle weakness',
+            'Physical disabilities',
+            'Difficulty with mobility and functional movements'
+          ].map((item) => (
+            <div class="flex items-start gap-3 rounded-xl border border-sage-border bg-sage-light/40 p-4">
+              <span class="mt-1 text-leaf-green">●</span>
+              <p class="text-sm leading-relaxed text-ink-muted">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Physiotherapy Services -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
+          Our Physiotherapy Services
+        </h2>
+
+        <p class="mt-3 text-ink-muted">
+          Our physiotherapy programmes address individual movement,
+          developmental and functional needs through structured therapy.
+        </p>
+
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: 'Paediatric Physiotherapy',
+              description: 'Supporting children in developing age-appropriate motor skills, strength, balance, coordination and physical independence.'
+            },
+            {
+              title: 'Neurodevelopmental Physiotherapy',
+              description: 'Helping individuals with neurological and developmental conditions improve movement patterns, posture, motor control and functional abilities.'
+            },
+            {
+              title: 'Gross Motor Skill Development',
+              description: 'Working on essential movement skills such as crawling, sitting, standing, walking, jumping, climbing and running.'
+            },
+            {
+              title: 'Balance and Coordination Training',
+              description: 'Activities designed to improve body awareness, postural stability, balance and coordinated movements.'
+            },
+            {
+              title: 'Strengthening and Muscle Tone Management',
+              description: 'Individualised exercises to improve muscle strength, endurance, flexibility and functional movement.'
+            },
+            {
+              title: 'Gait and Mobility Training',
+              description: 'Supporting individuals in improving walking patterns, mobility, stability and movement efficiency.'
+            }
+          ].map((service, index) => (
+            <div class="rounded-2xl border border-sage-border bg-sage-light/40 p-6 transition-all hover:shadow-md">
+              <span class="text-sm font-semibold text-leaf-green">
+                0{index + 1}
+              </span>
+              <h3 class="mt-3 font-serif text-xl font-semibold text-teal-deep">
+                {service.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- How Physiotherapy Helps -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
+          How Physiotherapy Helps
+        </h2>
+        <p class="mt-3 text-ink-muted">
+          Our structured rehabilitation process supports steady, functional movement progress:
+        </p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {howPhysioHelps.map((step, index) => (
+            <div class="rounded-2xl border border-sage-border bg-cream p-6">
+              <span class="text-sm font-semibold text-leaf-green">
+                0{index + 1}
+              </span>
+              <h3 class="mt-3 font-serif text-xl font-semibold text-teal-deep">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                {step.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- When to Consider a Physiotherapy Consultation -->
+      <div class="mt-16">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-teal-deep">
+          When to Consider a Physiotherapy Consultation
+        </h2>
+        <p class="mt-3 max-w-3xl text-ink-muted">
+          Individuals or parents sometimes seek a physiotherapy evaluation when they notice ongoing movement challenges. These observations alone do not establish a diagnosis, and a clinical assessment helps determine what support may be appropriate:
+        </p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {consultSigns.map((sign) => (
+            <div class="rounded-xl border border-sage-border bg-sage-light/40 p-6">
+              <h3 class="font-serif text-xl font-semibold text-teal-deep">{sign.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sign.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Our Approach -->
+      <div class="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span class="text-xs font-semibold tracking-widest text-leaf-green">
+            INDIVIDUALISED CARE
+          </span>
+
+          <h2 class="mt-3 font-serif text-3xl font-semibold text-teal-deep">
+            Our Approach to Physiotherapy
+          </h2>
+
+          <p class="mt-4 leading-relaxed text-ink-muted">
+            At Swaralaya, every individual receives an assessment-based
+            therapy plan tailored to their abilities and needs.
+            We focus on meaningful progress through consistent therapy,
+            individual attention and family involvement.
+          </p>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          {[
+            'Individualised therapy programmes',
+            'Functional and play-based activities',
+            'Structured motor skill development',
+            'Age-appropriate therapeutic exercises',
+            'Regular progress monitoring',
+            'Family and caregiver guidance'
+          ].map((item) => (
+            <div class="flex items-center gap-3 rounded-xl border border-sage-border bg-white p-4">
+              <span class="text-leaf-green">✓</span>
+              <p class="text-sm text-ink-muted">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Related Multidisciplinary Services -->
+      <div class="mt-16 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Physiotherapy often coordinates with occupational therapy, communication support, and early childhood care at Swaralaya:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/adult-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Adult Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Early Intervention &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Goal and CTA -->
+      <div class="mt-16 rounded-3xl bg-teal-deep px-6 py-10 text-center sm:px-12 sm:py-14">
+        <span class="text-xs font-semibold tracking-widest text-sage-soft">
+          OUR GOAL
+        </span>
+
+        <h2 class="mt-4 font-serif text-3xl font-semibold text-white">
+          Every Movement Matters. Every Milestone Counts.
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-white/80">
+          To empower every individual to move better, build physical
+          confidence and achieve greater independence in everyday life.
+        </p>
+
+        <p class="mt-5 text-white font-medium">
+          Book a Physiotherapy Assessment at Swaralaya.
+        </p>
+
+        <a
+          href="https://wa.me/918861958686?text=Hello%20Swaralaya%20Team%2C%20I%20would%20like%20to%20book%20a%20Physiotherapy%20Assessment."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex items-center justify-center rounded-lg bg-leaf-green px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+        >
+          Enquire on WhatsApp →
+        </a>
       </div>
     </div>
+  </section>
 
-    <!-- Goal and CTA -->
-    <div class="mt-16 rounded-3xl bg-teal-deep px-6 py-10 text-center sm:px-12 sm:py-14">
-      <span class="text-xs font-semibold tracking-widest text-sage-soft">
-        OUR GOAL
-      </span>
-
-      <h2 class="mt-4 font-serif text-3xl font-semibold text-white">
-        Every Movement Matters. Every Milestone Counts.
-      </h2>
-
-      <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-white/80">
-        To empower every individual to move better, build physical
-        confidence and achieve greater independence in everyday life.
-      </p>
-
-      <p class="mt-5 text-white font-medium">
-        Book a Physiotherapy Assessment at Swaralaya.
-      </p>
-
-      <a
-        href="https://wa.me/918861958686?text=Hello%20Swaralaya%20Team%2C%20I%20would%20like%20to%20book%20a%20Physiotherapy%20Assessment."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-7 inline-flex items-center justify-center rounded-lg bg-leaf-green px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
-      >
-        Enquire on WhatsApp →
-      </a>
-    </div>
-
+  <!-- Physiotherapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Physiotherapy FAQs"
+      subheading="Clear answers to common questions about physiotherapy for children, adolescents, and adults in Rajajinagar, Bengaluru."
+      items={physioFaqs}
+    />
   </div>
-</section>
 
   <ServiceCTA
     title="Enquire About Multidisciplinary Rehabilitation"
