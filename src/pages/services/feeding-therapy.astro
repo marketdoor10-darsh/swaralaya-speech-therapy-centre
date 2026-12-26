@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 
 const points = [
@@ -11,11 +13,116 @@ const points = [
   'Supporting children with difficulty transitioning to age-appropriate foods.',
   'Addressing oral sensory-related feeding difficulties.',
 ];
+
+const keyAreas = [
+  {
+    title: 'Oral Motor Skills',
+    desc: 'Supporting lip closure, tongue lateralisation, jaw stability, and oral muscle awareness needed for safe, comfortable eating.',
+  },
+  {
+    title: 'Chewing and Swallowing Skills',
+    desc: 'Helping children learn to break down age-appropriate textures effectively and coordinate comfortable swallowing.',
+  },
+  {
+    title: 'Food Texture Progression',
+    desc: 'Gradual, step-by-step support when transitioning from liquids or purees to mashed, soft, and solid family foods.',
+  },
+  {
+    title: 'Food Selectivity',
+    desc: 'Respectful, low-pressure strategies to help children explore unfamiliar tastes, smells, and visual food presentations.',
+  },
+  {
+    title: 'Mealtime Routines',
+    desc: 'Building calmer, predictable seating, pacing, and mealtime habits so families experience less stress at the table.',
+  },
+  {
+    title: 'Caregiver Guidance',
+    desc: 'Coaching parents on responsive feeding approaches, food-play ideas, and practical everyday strategies at home.',
+  },
+];
+
+const assessmentProcess = [
+  {
+    title: 'Feeding & Oral-Motor Assessment',
+    desc: 'We begin by observing posture, oral-motor movement, chewing patterns, and sensory responses to food while listening to your child’s feeding history.',
+  },
+  {
+    title: 'Individualised Feeding Goals',
+    desc: 'Goals are shaped around safety, comfort, cultural family meals, and realistic next steps—never forcing a child to eat.',
+  },
+  {
+    title: 'Gentle Sensory & Texture Exposure',
+    desc: 'Children build familiarity with new textures and tastes gradually through playful, pressure-free exploration.',
+  },
+  {
+    title: 'Oral-Motor & Chewing Skill-Building',
+    desc: 'Targeted activities strengthen jaw stability, tongue movement, and chewing efficiency alongside Oral Placement Therapy where appropriate.',
+  },
+  {
+    title: 'Parent Coaching with Progress Reviews',
+    desc: 'Parents are guided on practical home mealtime routines and review progress regularly with the therapist.',
+  },
+];
+
+const consultSigns = [
+  {
+    title: 'Difficulty Chewing or Gagging on Textures',
+    desc: 'Frequent gagging, spitting out lumpy foods, or tiring quickly when chewing age-appropriate solids.',
+  },
+  {
+    title: 'Very Limited Range of Accepted Foods',
+    desc: 'Accepting only a small number of specific brands, colours, or textures and refusing entire food groups.',
+  },
+  {
+    title: 'Mealtime Distress or Refusal',
+    desc: 'Crying, turning away, or leaving the table when unfamiliar foods are presented.',
+  },
+  {
+    title: 'Pocketing Food or Prolonged Meals',
+    desc: 'Holding food in the cheeks for long periods or taking very long to finish small portions.',
+  },
+  {
+    title: 'Difficulty Transitioning to Age-Appropriate Foods',
+    desc: 'Remaining on pureed or bottle-fed textures beyond the expected stage without comfort progressing.',
+  },
+  {
+    title: 'Oral Sensory Sensitivities',
+    desc: 'Strong discomfort around messy hands, face wiping, toothbrushing, or mixed food textures.',
+  },
+];
+
+const feedingFaqs: FAQItem[] = [
+  {
+    question: 'What happens during a feeding therapy assessment?',
+    answer:
+      'During a feeding assessment at Swaralaya in Rajajinagar, the therapist observes your child’s seating posture, oral-motor skills, chewing and swallowing comfort, and sensory responses to familiar and unfamiliar foods while discussing your family’s mealtime routines.',
+  },
+  {
+    question: 'Can feeding therapy help with food selectivity or picky eating?',
+    answer:
+      'Yes. Feeding therapy uses gentle, pressure-free steps to help children feel more comfortable looking at, touching, smelling, and gradually tasting new foods alongside supportive mealtime routines at home.',
+  },
+  {
+    question: 'How does feeding therapy support chewing difficulties?',
+    answer:
+      'Therapists assess jaw strength, tongue movement, and biting patterns, and use targeted oral-motor and texture-progression activities to help children chew age-appropriate foods more safely and efficiently.',
+  },
+  {
+    question: 'How are sensory-related feeding challenges addressed?',
+    answer:
+      'For children sensitive to food textures, temperatures, or smells, feeding therapy pairs gradual sensory exploration with occupational therapy sensory-integration strategies where helpful, respecting the child’s pace without force.',
+  },
+  {
+    question: 'What role do parents and caregivers play in feeding therapy?',
+    answer:
+      'Parents and caregivers are closely involved at every step. We share practical, culturally familiar mealtime strategies and home-routine guidance so calmer feeding habits carry naturally into everyday family meals.',
+  },
+];
 ---
 
 <BaseLayout
   title="Feeding Therapy in Rajajinagar, Bengaluru | Swaralaya"
-  description="Feeding Therapy in Rajajinagar, Bengaluru supporting children with picky eating, food refusal, texture acceptance, chewing skills, and oral sensory feeding difficulties."
+  description="Feeding Therapy in Rajajinagar, Bengaluru supporting paediatric feeding difficulties, oral motor skills, chewing, food acceptance, and calmer mealtime participation."
   canonicalPath="/services/feeding-therapy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -25,10 +132,12 @@ const points = [
   ]}
   serviceSchema={{
     name: 'Feeding Therapy',
-    description: 'Supporting children with picky eating, food refusal, chewing, and oral sensory feeding skills.',
+    description:
+      'Paediatric Feeding Therapy in Rajajinagar, Bengaluru supporting oral motor skills, chewing and swallowing, food texture progression, food selectivity, and caregiver guidance.',
     url: '/services/feeding-therapy/',
     serviceType: 'Pediatric Feeding Therapy',
   }}
+  faqs={feedingFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -37,19 +146,37 @@ const points = [
       { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
       { name: 'Feeding Therapy' },
     ]}
-    eyebrow="Specialised Pediatric Support"
+    eyebrow="Feeding Therapy in Rajajinagar, Bengaluru"
     title="Feeding Therapy"
-    intro="Gentle, structured feeding support helping children build comfort with new textures, tastes, chewing, and calmer mealtimes."
+    intro="Gentle, structured paediatric feeding support helping children build oral-motor comfort, chewing skills, food acceptance, and calmer mealtime participation."
     image="/images/hero-therapy.jpg"
-    imageAlt="Pediatric feeding therapy consultation at Swaralaya in Bengaluru"
+    imageAlt="Pediatric feeding therapy consultation at Swaralaya in Rajajinagar, Bengaluru"
   />
 
+  <!-- Key Areas of Feeding Therapy -->
   <section class="py-14 sm:py-18">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
-        How Feeding Therapy Helps
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of Feeding Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Our feeding support addresses both the physical oral-motor skills and sensory-emotional comfort children need for safer, happier mealtimes:
+        </p>
+      </div>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {keyAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt-14 font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
+        Who Feeding Therapy Supports
       </h2>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
         {points.map((point) => (
           <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
@@ -59,17 +186,98 @@ const points = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href={withBase('/services/oral-placement-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-          Oral Placement Therapy (OPT) &rarr;
-        </a>
-        <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-          Sensory Integration &amp; Child OT &rarr;
-        </a>
+  <!-- How Feeding Therapy Assessment & Intervention Work -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Feeding Therapy Assessment &amp; Intervention Work
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Every child’s feeding plan is individualised, respectful of sensory boundaries, and focused on safe, practical mealtime progress.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {assessmentProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <!-- When to Seek a Feeding Assessment -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When Parents May Consider a Feeding Assessment
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Children naturally vary in their appetites and food preferences, and these observations alone do not establish a diagnosis. However, if mealtimes feel consistently stressful or limited, a feeding assessment can offer helpful clarity:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultSigns.map((sign) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{sign.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sign.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Feeding support often works closely with oral-motor, sensory, and developmental therapy services at Swaralaya:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Speech Therapy &rarr;
+          </a>
+          <a href={withBase('/services/oral-placement-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Oral Placement Therapy (OPT) &rarr;
+          </a>
+          <a href={withBase('/services/occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Early Intervention &rarr;
+          </a>
+          <a href={withBase('/services/physiotherapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Physiotherapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feeding Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Feeding Therapy FAQs"
+      subheading="Answers to common questions from parents considering paediatric feeding therapy in Rajajinagar, Bengaluru."
+      items={feedingFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Book a Feeding Therapy Consultation" />
 </BaseLayout>
