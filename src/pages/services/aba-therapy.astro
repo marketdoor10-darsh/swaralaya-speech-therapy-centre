@@ -1,15 +1,119 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 import { ABA_ITEMS } from '../../data/services';
+
+const keyAreas = [
+  {
+    title: 'Functional Communication & Language-Related Goals',
+    desc: 'Supporting children in requesting needs, responding to questions, using gestures or words functionally, and communicating with less frustration.',
+  },
+  {
+    title: 'Daily Living & Adaptive Skills',
+    desc: 'Step-by-step teaching for everyday self-help routines such as eating, dressing, brushing, toileting readiness, and following home schedules.',
+  },
+  {
+    title: 'Learning Readiness & Following Instructions',
+    desc: 'Building sitting tolerance, joint attention, imitation, matching, and responding calmly to everyday verbal or visual instructions.',
+  },
+  {
+    title: 'Play & Social Interaction',
+    desc: 'Encouraging purposeful toy play, turn-taking, sharing space with peers, and participating comfortably in group activities.',
+  },
+  {
+    title: 'Developing Independence',
+    desc: 'Breaking complex tasks into manageable steps and gradually fading prompts so children can complete routines more independently.',
+  },
+  {
+    title: 'Individualised Behaviour Support',
+    desc: 'Understanding why challenging behaviours occur and teaching safe, functional alternatives using respectful, positive strategies.',
+  },
+];
+
+const therapyProcess = [
+  {
+    title: 'Initial Assessment and Baseline Observation',
+    desc: 'We begin by observing your child’s current communication, play, learning readiness, and behaviour patterns alongside parent interviews to establish a clear starting baseline.',
+  },
+  {
+    title: 'Individualised, Measurable Therapy Goals',
+    desc: 'Clear, practical goals are written around your child’s strengths and family priorities so progress can be tracked meaningfully over time.',
+  },
+  {
+    title: 'Evidence-Informed Teaching Strategies',
+    desc: 'Sessions blend structured table-top teaching with natural, play-based learning opportunities tailored to how your child learns best.',
+  },
+  {
+    title: 'Positive Reinforcement and Skill Development',
+    desc: 'Children are motivated through warm encouragement and meaningful, personalised reinforcers that reward effort and positive communication.',
+  },
+  {
+    title: 'Parent and Caregiver Training with Progress Monitoring',
+    desc: 'We guide parents on consistent home strategies and review session data regularly with families to refine goals thoughtfully.',
+  },
+];
+
+const consultExamples = [
+  {
+    title: 'Difficulties With Functional Communication',
+    desc: 'Struggling to express everyday needs, ask for help, or respond to simple spoken questions.',
+  },
+  {
+    title: 'Challenges Learning New Skills',
+    desc: 'Finding it hard to pick up imitation, matching, or early pre-academic tasks without structured step-by-step support.',
+  },
+  {
+    title: 'Daily Routine & Self-Help Struggles',
+    desc: 'Ongoing difficulty establishing predictable routines around dressing, mealtimes, or transitioning between activities.',
+  },
+  {
+    title: 'Social Interaction & Play Differences',
+    desc: 'Preferring solitary play, finding turn-taking difficult, or needing support to engage with siblings and peers.',
+  },
+  {
+    title: 'Behaviours Interfering With Participation',
+    desc: 'Frequent meltdowns, avoidance, or repetitive behaviours that make home, preschool, or community outings stressful.',
+  },
+];
+
+const abaFaqs: FAQItem[] = [
+  {
+    question: 'What is ABA therapy?',
+    answer:
+      'Applied Behaviour Analysis (ABA) is a structured, evidence-informed approach that focuses on understanding how learning and behaviour work in everyday environments. Within broader behavioural therapy, ABA uses step-by-step teaching and positive reinforcement to build communication, play, learning readiness, and daily living skills.',
+  },
+  {
+    question: 'How does an ABA therapy assessment work?',
+    answer:
+      'During an assessment at Swaralaya in Rajajinagar, the therapist observes how your child communicates, plays, follows instructions, and responds to routines while discussing family priorities and history—creating an individualised baseline and goal plan.',
+  },
+  {
+    question: 'Which skills can ABA therapy support?',
+    answer:
+      'ABA therapy can support functional communication, imitation, attention and listening, following instructions, independent play, social turn-taking, daily self-help routines, and positive behaviour alternatives.',
+  },
+  {
+    question: 'What role do parents play?',
+    answer:
+      'Parents and caregivers are central to the process. We share practical home strategies, involve parents in goal setting, and hold regular progress discussions so skills learned in therapy carry over into everyday home life.',
+  },
+  {
+    question: 'Are centre-based, home-based or online sessions available?',
+    answer:
+      'Yes. Swaralaya offers centre-based ABA therapy in Rajajinagar, Bengaluru, as well as home visits across nearby neighbourhoods and online parent-coaching sessions where suitable. Session format and suitability are confirmed directly with our team after assessment.',
+  },
+];
 ---
 
 <BaseLayout
-  title="ABA Therapy in Bengaluru | Rajajinagar | Swaralaya"
-  description="Structured, individualised ABA Therapy in Rajajinagar, Bengaluru helping children with autism and developmental delays build communication, play, and daily living skills."
+  title="ABA Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Individualised ABA Therapy in Rajajinagar, Bengaluru supporting functional communication, daily living skills, learning readiness, play, and positive behaviour."
   canonicalPath="/services/aba-therapy/"
+  ogImage="/images/behavioural-therapy.jpg"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
@@ -18,10 +122,12 @@ import { ABA_ITEMS } from '../../data/services';
   ]}
   serviceSchema={{
     name: 'ABA Therapy (Applied Behaviour Analysis)',
-    description: 'Structured, individualised therapy to help children develop meaningful everyday skills.',
+    description:
+      'Structured, individualised ABA Therapy in Rajajinagar, Bengaluru supporting functional communication, learning readiness, daily living skills, and positive behaviour.',
     url: '/services/aba-therapy/',
     serviceType: 'Applied Behaviour Analysis Therapy',
   }}
+  faqs={abaFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -30,19 +136,42 @@ import { ABA_ITEMS } from '../../data/services';
       { name: 'Behavioural Therapy', url: '/services/behavioural-therapy/' },
       { name: 'ABA Therapy' },
     ]}
-    eyebrow="Applied Behaviour Analysis"
+    eyebrow="ABA Therapy in Rajajinagar, Bengaluru"
     title="ABA Therapy (Applied Behaviour Analysis)"
-    intro="Structured, individualised therapy to help children develop meaningful everyday skills—delivered with warmth and active parent collaboration."
+    intro="Structured, individualised therapy to help children develop meaningful everyday skills—delivered with warmth, measurable goals, and active parent collaboration."
     image="/images/behavioural-therapy.jpg"
-    imageAlt="ABA therapy session with child and parents at Swaralaya in Rajajinagar"
+    imageAlt="ABA therapy session with a child and parents at Swaralaya in Rajajinagar, Bengaluru"
   />
 
+  <!-- Key Areas of ABA Therapy -->
   <section class="py-14 sm:py-18">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of ABA Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          ABA therapy is one structured, data-informed methodology within Swaralaya’s broader{' '}
+          <a href={withBase('/services/behavioural-therapy/')} class="font-semibold text-teal-deep underline hover:text-leaf-green">
+            Behavioural Therapy
+          </a>{' '}
+          services. While broader behavioural therapy encompasses a range of emotional, social, and behaviour-support approaches, ABA focuses specifically on breaking skills into clear, teachable steps using positive reinforcement.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {keyAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt-14 font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
         Skills Developed Through ABA Therapy
       </h2>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
         {ABA_ITEMS.map((item) => (
           <div class="flex items-start gap-3.5 rounded-xl border border-sage-border bg-cream p-5">
             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-soft text-xs font-bold text-teal-deep">
@@ -52,17 +181,95 @@ import { ABA_ITEMS } from '../../data/services';
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href={withBase('/services/behaviour-management/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-          Behaviour Management &rarr;
-        </a>
-        <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-sage-border bg-sage-light px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-          Child Speech Therapy &rarr;
-        </a>
+  <!-- How ABA Therapy Helps -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How ABA Therapy Helps
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Every ABA programme at Swaralaya in Bengaluru is tailored to the individual child, paced around their comfort, and reviewed regularly with parents.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {therapyProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <!-- When Parents May Consider ABA Therapy -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When Parents May Consider ABA Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Parents sometimes explore an ABA consultation when they notice persistent challenges in everyday learning or routines. These observations alone do not establish a diagnosis, and every assessment at Swaralaya is individualised to understand what form of support fits best:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultExamples.map((example) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{example.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{example.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          ABA therapy is often coordinated with communication, sensory, and early developmental services across our Rajajinagar centre:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/behavioural-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Behavioural Therapy &rarr;
+          </a>
+          <a href={withBase('/services/behaviour-management/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Behaviour Management &rarr;
+          </a>
+          <a href={withBase('/services/child-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Early Intervention &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="ABA Therapy FAQs"
+      subheading="Answers to common questions from parents considering ABA therapy in Rajajinagar, Bengaluru."
+      items={abaFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Enquire About ABA Therapy in Bengaluru" />
 </BaseLayout>
