@@ -1,45 +1,126 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 
 const areas = [
   {
     title: 'Speech Difficulties After Stroke',
-    desc: 'Helping individuals regain speech and communication skills.',
+    desc: 'Structured speech therapy after stroke in Bengaluru, helping adults rebuild everyday speaking, word retrieval, sentence expression, and functional communication at a comfortable pace.',
   },
   {
     title: 'Aphasia',
-    desc: 'Helping people who have difficulty finding words, understanding language or expressing themselves.',
+    desc: 'Individualised aphasia therapy in Bengaluru for adults experiencing difficulty finding words, understanding spoken or written language, reading, or expressing thoughts clearly.',
   },
   {
-    title: 'Unclear or Slurred Speech',
-    desc: 'Helping improve speech clarity.',
+    title: 'Unclear or Slurred Speech (Dysarthria)',
+    desc: 'Targeted speech and breath-support exercises to address muscle weakness or reduced coordination affecting speech clarity, pacing, and loudness.',
   },
   {
     title: 'Apraxia of Speech',
-    desc: 'Supporting individuals who have difficulty planning and producing speech movements.',
+    desc: 'Step-by-step motor-speech practice supporting adults who know what they want to say but have difficulty planning and coordinating the tongue, lip, and jaw movements for speech.',
   },
   {
     title: 'Voice Problems',
-    desc: 'Helping individuals with hoarseness, weak voice or voice strain.',
+    desc: 'Adult voice therapy for hoarseness, weak or breathy voice, vocal fatigue, pitch changes, or voice strain—supporting healthier, more comfortable vocal use in daily conversations.',
   },
   {
     title: 'Swallowing Difficulties',
-    desc: 'Helping individuals who experience difficulty swallowing food, liquids or saliva.',
+    desc: 'Swallowing rehabilitation for adults experiencing difficulty chewing or swallowing food, liquids, or saliva, focusing on safer mealtime strategies and oral-motor coordination.',
   },
   {
     title: 'Neurological Communication Difficulties',
-    desc: 'Supporting speech and language recovery following neurological conditions.',
+    desc: 'Compassionate speech and language rehabilitation for adults managing communication, cognitive-linguistic, or swallowing changes associated with neurological conditions.',
+  },
+];
+
+const therapyProcess = [
+  {
+    title: 'Comprehensive Speech and Language Assessment',
+    desc: 'We begin with a respectful evaluation of speech clarity, language comprehension, expression, voice quality, and swallowing comfort while listening closely to the individual and family.',
+  },
+  {
+    title: 'Individualised Therapy Goals',
+    desc: 'Every rehabilitation plan is shaped around the person’s daily communication priorities—from conversing with family members to returning to work or social routines.',
+  },
+  {
+    title: 'Speech and Language Rehabilitation',
+    desc: 'Structured, evidence-based exercises target specific speech sounds, word finding, sentence formulation, vocal control, or safe swallowing techniques.',
+  },
+  {
+    title: 'Functional Communication Practice',
+    desc: 'Sessions focus on practical real-life communication—phone calls, everyday conversations, reading, or supportive communication strategies—rather than isolated drills alone.',
+  },
+  {
+    title: 'Progress Monitoring and Caregiver Guidance',
+    desc: 'Family members and caregivers are guided on how to support communication calmly at home, with regular progress reviews to adjust goals over time.',
+  },
+];
+
+const consultSigns = [
+  {
+    title: 'Difficulty Speaking or Finding Words After a Stroke',
+    desc: 'Struggling to recall familiar words, form sentences, or speak fluently following a stroke or neurological event.',
+  },
+  {
+    title: 'Slurred or Unclear Speech',
+    desc: 'Speech that sounds quiet, mumbled, or hard for family and friends to understand during everyday conversations.',
+  },
+  {
+    title: 'Difficulty Understanding or Expressing Language',
+    desc: 'Trouble following conversations, reading, writing, or putting thoughts into clear spoken words.',
+  },
+  {
+    title: 'Changes in Voice Quality or Persistent Hoarseness',
+    desc: 'Ongoing voice strain, hoarseness, vocal weakness, or tiring easily while speaking.',
+  },
+  {
+    title: 'Difficulty Chewing or Swallowing Food and Liquids',
+    desc: 'Coughing, throat clearing, effortful chewing, or feeling that food or liquids are hard to swallow safely.',
+  },
+  {
+    title: 'Communication Changes in Neurological Conditions',
+    desc: 'Gradual or noticeable changes in speech, voice, or language linked with neurological conditions.',
+  },
+];
+
+const adultSpeechFaqs: FAQItem[] = [
+  {
+    question: 'Can speech therapy help adults after a stroke?',
+    answer:
+      'Yes. Speech therapy after a stroke focuses on rebuilding communication skills, improving speech clarity, supporting language comprehension and word finding, and teaching practical communication strategies for everyday life alongside family support.',
+  },
+  {
+    question: 'What is aphasia, and how can speech therapy help?',
+    answer:
+      'Aphasia is a language difficulty—often following a stroke or brain injury—that affects a person’s ability to find words, speak in sentences, understand speech, read, or write. Aphasia therapy helps individuals practise language skills and use supportive strategies to communicate more effectively with family and caregivers.',
+  },
+  {
+    question: 'What happens during an adult speech therapy assessment?',
+    answer:
+      'During an assessment at Swaralaya in Rajajinagar, the therapist gently evaluates speech production, language understanding and expression, voice quality, and swallowing comfort (where relevant), reviews medical context shared by the family, and discusses realistic individualised therapy goals.',
+  },
+  {
+    question: 'Does speech therapy help with swallowing difficulties?',
+    answer:
+      'Yes. Speech-language pathologists provide swallowing rehabilitation to assess oral-motor and swallowing coordination and guide safer swallowing techniques, posture, and texture strategies in coordination with medical advice.',
+  },
+  {
+    question: 'Are online speech therapy sessions available for adults?',
+    answer:
+      'Yes. Alongside centre-based sessions in Rajajinagar and home visits across nearby Bengaluru areas, online speech therapy is available for adults. Suitability for online sessions depends on an individual assessment and specific clinical needs—especially for swallowing concerns, which may require in-person evaluation.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Adult Speech & Swallowing Therapy in Bengaluru | Swaralaya"
-  description="Adult Speech and Language Therapy in Rajajinagar, Bengaluru for post-stroke speech recovery, aphasia, apraxia, slurred speech, voice strain, and swallowing difficulties."
+  title="Adult Speech Therapy in Rajajinagar, Bengaluru | Swaralaya"
+  description="Adult speech therapy in Rajajinagar, Bengaluru for post-stroke communication, aphasia, dysarthria, apraxia, voice problems, and swallowing rehabilitation."
   canonicalPath="/services/adult-speech-therapy/"
+  ogImage="/images/adult-rehabilitation.jpg"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
@@ -48,10 +129,11 @@ const areas = [
   ]}
   serviceSchema={{
     name: 'Adult Speech and Language Therapy',
-    description: 'Speech, language, voice, and swallowing rehabilitation for adults in Bengaluru.',
+    description: 'Speech, language, voice, and swallowing rehabilitation for adults in Rajajinagar, Bengaluru.',
     url: '/services/adult-speech-therapy/',
     serviceType: 'Adult Speech Rehabilitation',
   }}
+  faqs={adultSpeechFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -60,11 +142,11 @@ const areas = [
       { name: 'Speech & Language Therapy', url: '/services/speech-language-therapy/' },
       { name: 'Adult Speech Therapy' },
     ]}
-    eyebrow="Adult Speech & Swallowing Rehabilitation"
+    eyebrow="Adult Speech Therapy in Rajajinagar, Bengaluru"
     title="Adult Speech and Language Therapy"
-    intro="Respectful, individualised rehabilitation supporting adults with communication, voice, and swallowing recovery—at our Rajajinagar centre, through home visits, or online."
+    intro="Respectful, individualised speech and language rehabilitation for adults—supporting post-stroke communication, aphasia, unclear speech, voice care, and swallowing rehabilitation at our Rajajinagar centre, through home visits, or online."
     image="/images/adult-rehabilitation.jpg"
-    imageAlt="Adult speech and communication rehabilitation session at Swaralaya in Bengaluru"
+    imageAlt="Adult speech and communication rehabilitation session at Swaralaya in Rajajinagar, Bengaluru"
   />
 
   <section class="py-14 sm:py-18">
@@ -72,6 +154,9 @@ const areas = [
       <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
         Adult Rehabilitation Areas
       </h2>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-ink-muted">
+        Our adult speech therapy in Rajajinagar supports individuals and families navigating speech, language, voice, and swallowing changes with patience and clinical care.
+      </p>
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {areas.map((item) => (
           <div class="rounded-xl border border-sage-border bg-cream p-6">
@@ -80,18 +165,95 @@ const areas = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class="mt-10 rounded-xl border border-sage-border bg-sage-light p-6">
-        <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
-          Home-based visits and online rehabilitation sessions are available depending on individual clinical needs. We also coordinate with{' '}
-          <a href={withBase('/services/adult-occupational-therapy/')} class="font-semibold text-teal-deep underline hover:text-leaf-green">
-            Adult Occupational Therapy
-          </a>{' '}
-          when daily-living or upper-limb support is needed alongside communication care.
+  <!-- How Adult Speech Therapy Helps -->
+  <section class="border-y border-sage-border/60 bg-sage-light/60 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Adult Speech Therapy Helps
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Rehabilitation is planned around each individual’s abilities, medical context, and everyday communication goals—helping adults participate more comfortably in daily conversations and routines.
         </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {therapyProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6 shadow-xs">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <!-- When Should an Adult Consult a Speech Therapist? -->
+  <section class="bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When Should an Adult Consult a Speech Therapist?
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Families or adults often seek an evaluation when they notice persistent or post-recovery changes such as:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultSigns.map((sign) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{sign.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{sign.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 rounded-xl border border-teal-deep/20 bg-sage-soft/70 p-5 sm:p-6">
+        <p class="text-sm leading-relaxed text-teal-deep sm:text-base">
+          <strong>Important medical note:</strong> Sudden changes in speech, sudden slurring, facial drooping, or abrupt difficulty swallowing can be signs of a medical emergency and require <strong>urgent medical assessment</strong>—do not wait for a routine therapy appointment.
+        </p>
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Rehabilitation &amp; Support Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Home-based visits and online rehabilitation sessions are available depending on individual clinical needs. Explore related services or contact our team to discuss your needs:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/adult-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Adult Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/feeding-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Feeding Therapy &rarr;
+          </a>
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adult Speech Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-sage-light/40">
+    <FAQSection
+      heading="Adult Speech Therapy FAQs"
+      subheading="Clear answers for adults, family members, and caregivers considering speech, voice, or swallowing rehabilitation in Rajajinagar, Bengaluru."
+      items={adultSpeechFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Enquire About Adult Speech & Swallowing Therapy" />
 </BaseLayout>
