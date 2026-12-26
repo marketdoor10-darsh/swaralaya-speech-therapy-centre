@@ -1,19 +1,127 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServicePageHeader from '../../components/ServicePageHeader.astro';
+import FAQSection from '../../components/FAQSection.astro';
 import ServiceCTA from '../../components/ServiceCTA.astro';
+import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 import {
   ABA_ITEMS,
   BEHAVIOURAL_SUBSECTIONS,
   BEHAVIOUR_MANAGEMENT_ITEMS,
 } from '../../data/services';
+
+const keyAreas = [
+  {
+    title: 'Emotional Regulation',
+    desc: 'Helping children and teenagers recognise feelings, manage frustration or overwhelm, and practise calmer coping responses.',
+  },
+  {
+    title: 'Positive Behaviour Support',
+    desc: 'Understanding what triggers challenging behaviours and encouraging safe, constructive alternatives across daily routines.',
+  },
+  {
+    title: 'Communication-Related Behaviours',
+    desc: 'Supporting individuals who use crying, grabbing, or meltdowns to express needs by building functional communication habits.',
+  },
+  {
+    title: 'Attention & Listening',
+    desc: 'Strengthening sitting tolerance, listening, following step-by-step instructions, and staying engaged during structured tasks.',
+  },
+  {
+    title: 'Routines & Adaptive Skills',
+    desc: 'Building predictability around transitions, mealtimes, play, classroom readiness, and everyday self-help independence.',
+  },
+  {
+    title: 'Social Interaction & Play',
+    desc: 'Encouraging turn-taking, sharing, imitation, and comfortable interaction with family members and peers.',
+  },
+];
+
+const therapyProcess = [
+  {
+    title: 'Initial Behavioural Assessment',
+    desc: 'We begin by observing behaviour patterns, triggers, communication needs, and daily routines while listening carefully to parents and caregivers.',
+  },
+  {
+    title: 'Individualised Therapy Goals',
+    desc: 'Goals are tailored to each person’s age, strengths, and family priorities—focusing on meaningful everyday skills rather than a one-size-fits-all plan.',
+  },
+  {
+    title: 'Evidence-Informed Strategies',
+    desc: 'Therapists select appropriate, respectful approaches—such as positive behaviour support, structured skill teaching, or ABA where indicated—matched to the individual.',
+  },
+  {
+    title: 'Caregiver & Family Involvement',
+    desc: 'Parents and caregivers are guided on consistent, practical strategies and home routines so support carries naturally into daily family life.',
+  },
+  {
+    title: 'Progress Monitoring',
+    desc: 'We track skill development over time and hold regular discussions with families to review progress and adjust goals thoughtfully.',
+  },
+];
+
+const consultObservations = [
+  {
+    title: 'Frequent Tantrums or Meltdowns',
+    desc: 'Intense or prolonged distress during everyday requests, transitions, or when a preferred activity ends.',
+  },
+  {
+    title: 'Difficulty With Routine Changes',
+    desc: 'Strong resistance or upset when familiar schedules, environments, or expectations shift unexpectedly.',
+  },
+  {
+    title: 'Communication-Related Frustration',
+    desc: 'Acting out, hitting, or withdrawing when struggling to express wants, discomfort, or ideas.',
+  },
+  {
+    title: 'Attention & Task-Completion Challenges',
+    desc: 'Finding it hard to sit for short activities, follow simple instructions, or participate in structured play.',
+  },
+  {
+    title: 'Social Interaction Difficulties',
+    desc: 'Trouble sharing, taking turns, waiting, or joining play calmly with siblings and peers.',
+  },
+  {
+    title: 'Everyday Adaptive Routine Struggles',
+    desc: 'Ongoing difficulty establishing calm habits around mealtimes, dressing, or classroom readiness.',
+  },
+];
+
+const behaviouralFaqs: FAQItem[] = [
+  {
+    question: 'What is behavioural therapy, and how is it different from ABA therapy?',
+    answer:
+      'Behavioural therapy is a broad umbrella of evidence-informed approaches that support emotional regulation, positive behaviour patterns, attention, social interaction, and daily routines. Applied Behaviour Analysis (ABA) is one specific, structured methodology within behavioural support—they are not identical, and our team recommends the approach best suited to each individual’s needs.',
+  },
+  {
+    question: 'What happens during a behavioural therapy assessment?',
+    answer:
+      'During an initial assessment at Swaralaya in Rajajinagar, the therapist observes how the child or individual responds to tasks, transitions, and social cues, and discusses triggers, strengths, and home routines with parents or caregivers to plan individualised goals.',
+  },
+  {
+    question: 'How are parents and caregivers involved in therapy?',
+    answer:
+      'Parents and caregivers are active partners at Swaralaya. We provide practical parent guidance, consistent home-routine strategies, and regular progress discussions so families feel confident supporting positive behaviours every day.',
+  },
+  {
+    question: 'Can behavioural therapy support communication and emotional regulation?',
+    answer:
+      'Yes. Behavioural therapy often addresses communication-related frustration and emotional regulation alongside Speech and Language Therapy or Child Occupational Therapy when a coordinated multidisciplinary plan is helpful.',
+  },
+  {
+    question: 'Where is Swaralaya located, and are home or online sessions available?',
+    answer:
+      'Swaralaya Speech Therapy and Rehabilitation Centre is located at 1st Floor, Polar Bear Ice Cream Building, 155, 19th Main Road, 2nd Block, Rajajinagar, Bengaluru 560010. Centre-based sessions, home visits across nearby Bengaluru areas, and online parent-coaching or therapy sessions are available depending on individual suitability.',
+  },
+];
 ---
 
 <BaseLayout
   title="Behavioural Therapy in Rajajinagar, Bengaluru | Swaralaya"
-  description="Behavioural Therapy and ABA Therapy in Rajajinagar, Bengaluru—supporting communication, attention, emotional regulation, social skills, behaviour management, and parent training."
+  description="Behavioural Therapy in Rajajinagar, Bengaluru supporting emotional regulation, positive behaviour, attention, routines, social interaction, and adaptive skills."
   canonicalPath="/services/behavioural-therapy/"
+  ogImage="/images/behavioural-therapy.jpg"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
@@ -21,10 +129,12 @@ import {
   ]}
   serviceSchema={{
     name: 'Behavioural Therapy',
-    description: 'Building positive behaviours, communication, social skills, emotional regulation, and independence.',
+    description:
+      'Behavioural Therapy in Rajajinagar, Bengaluru supporting emotional regulation, positive behaviour support, attention, social interaction, and adaptive daily skills.',
     url: '/services/behavioural-therapy/',
     serviceType: 'Behavioural Therapy',
   }}
+  faqs={behaviouralFaqs}
 >
   <ServicePageHeader
     breadcrumbs={[
@@ -32,24 +142,42 @@ import {
       { name: 'Services', url: '/services/' },
       { name: 'Behavioural Therapy' },
     ]}
-    eyebrow="Behavioural & Developmental Support"
+    eyebrow="Behavioural Therapy in Rajajinagar, Bengaluru"
     title="Behavioural Therapy"
-    
-intro={'Behavioural Therapy at Swaralaya provides individualised, evidence-based support for children, teenagers and adults experiencing behavioural, emotional, social and developmental challenges. Our behavioural therapy services in Rajajinagar, Bengaluru focus on developing positive behaviours, emotional regulation, social communication, attention, self-management and everyday life skills.\n\nThrough structured behavioural interventions, personalised therapy plans and family involvement, we help individuals build confidence, improve independence and achieve meaningful progress at every age.'}
-image="/images/behavioural-therapy.jpg"
-    imageAlt="Therapist and parents working with a child during behavioural therapy at Swaralaya"
+    intro={'Behavioural Therapy at Swaralaya provides individualised, evidence-informed support for children, teenagers and adults experiencing behavioural, emotional, social and developmental challenges. Our behavioural therapy services in Rajajinagar, Bengaluru focus on developing positive behaviours, emotional regulation, social communication, attention, self-management and everyday life skills.\n\nThrough structured behavioural interventions, personalised therapy plans and family involvement, we help individuals build confidence, improve independence and achieve meaningful progress at every age.'}
+    image="/images/behavioural-therapy.jpg"
+    imageAlt="Therapist and parents collaborating with a child during a behavioural therapy session at Swaralaya in Rajajinagar, Bengaluru"
   />
 
-  <!-- 1. ABA Therapy & 2. Behaviour Management -->
+  <!-- Key Areas of Behavioural Therapy -->
   <section class="py-14 sm:py-18">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="grid gap-8 lg:grid-cols-2">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of Behavioural Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Our behavioural support is tailored to each person’s developmental stage and everyday environment—focusing on practical skills rather than a one-size-fits-all programme.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {keyAreas.map((area) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{area.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- 1. ABA Therapy & 2. Behaviour Management -->
+      <div class="mt-12 grid gap-8 lg:grid-cols-2">
         <article class="rounded-2xl border border-sage-border bg-cream p-7">
           <h2 class="font-serif text-3xl font-semibold text-teal-deep">
             1. ABA Therapy (Applied Behaviour Analysis)
           </h2>
           <p class="mt-2 text-base text-ink-muted">
-            Structured, individualised therapy to help children develop meaningful everyday skills.
+            One specific, structured methodology within behavioural support to help children develop meaningful everyday skills.
           </p>
           <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
             {ABA_ITEMS.map((item) => (
@@ -106,6 +234,90 @@ image="/images/behavioural-therapy.jpg"
       </div>
     </div>
   </section>
+
+  <!-- How Behavioural Therapy Helps -->
+  <section class="border-t border-sage-border/60 bg-white py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          How Behavioural Therapy Helps
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Our structured process keeps families informed and involved from initial assessment through everyday home routines.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {therapyProcess.map((step, index) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-leaf-green">
+              0{index + 1}
+            </span>
+            <h3 class="mt-2 font-serif text-xl font-semibold text-teal-deep">{step.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- When Parents May Consider a Consultation -->
+  <section class="border-t border-sage-border/60 bg-sage-light/40 py-14 sm:py-18">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          When Parents May Consider a Behavioural Therapy Consultation
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Every child navigates emotions and routines differently, and these observations do not automatically indicate a diagnosis. If these patterns are affecting daily family life or school participation, a consultation can offer clear, supportive guidance:
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {consultObservations.map((obs) => (
+          <div class="rounded-xl border border-sage-border bg-white p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{obs.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{obs.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-sage-border bg-sage-light p-7 sm:p-9">
+        <h2 class="font-serif text-2xl font-semibold text-teal-deep">
+          Related Multidisciplinary Services
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">
+          Behavioural support often works best alongside communication, sensory, and early developmental care:
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
+          </a>
+          <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Early Intervention &rarr;
+          </a>
+          <a href={withBase('/services/aba-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            ABA Therapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Behavioural Therapy FAQs -->
+  <div class="border-t border-sage-border/60 bg-white">
+    <FAQSection
+      heading="Behavioural Therapy FAQs"
+      subheading="Clear answers to common questions from parents and caregivers considering behavioural therapy in Rajajinagar, Bengaluru."
+      items={behaviouralFaqs}
+    />
+  </div>
 
   <ServiceCTA title="Book a Behavioural Therapy Consultation" />
 </BaseLayout>
