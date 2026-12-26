@@ -6,6 +6,33 @@ import ServiceCTA from '../../components/ServiceCTA.astro';
 import type { FAQItem } from '../../components/SchemaMarkup.astro';
 import { withBase } from '../../data/site';
 
+const keyAreas = [
+  {
+    title: 'Speech Sound Development & Articulation',
+    desc: 'Supporting clear pronunciation, phonological awareness, and age-appropriate speech sound production so children are better understood.',
+  },
+  {
+    title: 'Receptive Language & Understanding',
+    desc: 'Strengthening how children listen, understand vocabulary, follow everyday instructions, and comprehend questions and stories.',
+  },
+  {
+    title: 'Expressive Language & Vocabulary',
+    desc: 'Helping children build vocabulary, combine words into phrases and sentences, and share thoughts, needs, and ideas.',
+  },
+  {
+    title: 'Social Communication & Interaction',
+    desc: 'Developing pragmatic language skills such as turn-taking, topic maintenance, conversational repair, and peer interaction.',
+  },
+  {
+    title: 'Fluency & Stuttering',
+    desc: 'Gentle, supportive intervention for children experiencing sound repetitions, prolongations, or blocks when speaking.',
+  },
+  {
+    title: 'Functional Communication',
+    desc: 'Encouraging meaningful everyday communication—whether through spoken words, gestures, or supportive communication strategies.',
+  },
+];
+
 const areas = [
   {
     title: 'Speech Delay and Late Talking',
@@ -43,86 +70,86 @@ const areas = [
 
 const therapyProcess = [
   {
-    title: 'Child Speech and Language Assessment',
-    desc: 'Every journey begins with a calm, unhurried child speech and language assessment to understand how your child listens, understands, uses words or gestures, and interacts during everyday play.',
+    title: 'Speech and Language Assessment',
+    desc: 'Every journey begins with a calm, unhurried child speech and language assessment to understand how your child listens, understands, produces speech sounds, and interacts during everyday play.',
   },
   {
     title: 'Individualised Therapy Goals',
     desc: 'Our child speech therapist in Rajajinagar sets practical, age-appropriate communication goals tailored to your child’s strengths, comfort level, and family priorities.',
   },
   {
-    title: 'Play-Based Activities',
-    desc: 'Sessions use engaging, play-based activities, picture cards, storytelling, and natural turn-taking so children feel relaxed and motivated to communicate.',
+    title: 'Play-Based and Evidence-Informed Intervention',
+    desc: 'Sessions combine structured, evidence-informed speech-language pathology techniques with engaging play, picture cards, and storytelling.',
   },
   {
-    title: 'Parent Involvement',
-    desc: 'Parents and caregivers are guided on simple, everyday strategies they can use during mealtimes, play, and daily routines at home.',
+    title: 'Functional Communication Practice',
+    desc: 'Activities focus on real-life communication—expressing needs, answering questions, and conversing comfortably at home, preschool, and with peers.',
   },
   {
-    title: 'Progress Monitoring',
-    desc: 'We regularly review communication milestones with families and adjust therapy plans thoughtfully as your child’s skills grow.',
+    title: 'Parent Coaching with Progress Reviews',
+    desc: 'Parents and caregivers are guided on practical strategies for mealtimes, play, and daily routines, alongside regular progress reviews.',
   },
 ];
 
 const assessmentSigns = [
   {
-    title: 'Delayed Talking',
-    desc: 'Using fewer words, gestures, or sounds than typically expected for their age, or not combining words into short phrases.',
+    title: 'Delayed First Words or Phrases',
+    desc: 'Using fewer sounds, gestures, or words than typically expected, or not yet combining words into short phrases.',
   },
   {
     title: 'Difficulty Understanding Instructions',
-    desc: 'Struggling to follow simple everyday directions, respond to their name, or understand questions and familiar words.',
+    desc: 'Struggling to follow simple everyday directions, respond consistently to their name, or understand familiar questions.',
+  },
+  {
+    title: 'Limited Vocabulary',
+    desc: 'Having a small number of spoken words or finding it hard to learn and use new words in daily routines.',
   },
   {
     title: 'Unclear Speech',
-    desc: 'Dropping sounds, substituting letters, or finding it hard to be understood by family members, teachers, or peers.',
+    desc: 'Omitting or substituting speech sounds so that family members, teachers, or peers frequently struggle to understand.',
   },
   {
-    title: 'Difficulty Expressing Needs',
-    desc: 'Becoming frustrated when trying to ask for something, share an idea, or put words together into sentences.',
+    title: 'Difficulty Communicating Needs',
+    desc: 'Becoming frustrated when trying to ask for something, make choices, or express discomfort and ideas.',
   },
   {
-    title: 'Stammering or Repetitions',
-    desc: 'Repeating sounds or syllables, stretching out words, or appearing stuck when starting a sentence.',
-  },
-  {
-    title: 'Social Communication Difficulties',
-    desc: 'Finding it challenging to make eye contact, take turns in conversation, play interactively, or respond in social settings.',
+    title: 'Challenges With Social Interaction',
+    desc: 'Finding it hard to take turns, share attention, respond in conversations, or engage in interactive play.',
   },
 ];
 
 const childSpeechFaqs: FAQItem[] = [
   {
-    question: 'When should a child see a speech therapist?',
+    question: 'When should parents seek a child speech and language assessment?',
     answer:
-      'Parents may consider consulting a child speech therapist in Rajajinagar whenever they notice delayed talking, difficulty understanding simple instructions, unclear speech, stammering, or challenges with social communication. Early guidance helps clarify whether structured support would be helpful.',
+      'Parents may consider consulting a child speech therapist in Rajajinagar whenever they notice delayed first words, difficulty understanding instructions, limited vocabulary, unclear speech, stammering, or social communication challenges. Developmental differences vary from child to child, and an assessment helps clarify whether structured support would be helpful.',
   },
   {
     question: 'What happens during a child speech therapy assessment?',
     answer:
-      'During a child speech and language assessment at Swaralaya, the therapist observes your child’s speech sounds, language understanding, expression, oral-motor comfort, and play interaction while listening closely to your observations and daily routines.',
+      'During a child speech and language assessment at Swaralaya, the speech-language pathologist observes your child’s speech sound production, receptive and expressive language, oral-motor comfort, fluency, and social play while listening closely to your observations and daily routines.',
   },
   {
-    question: 'Can parents participate in therapy?',
+    question: 'How are child speech therapy sessions conducted?',
     answer:
-      'Yes. We follow a parent-inclusive approach and actively involve parents and caregivers through guidance, practical home strategies, and regular progress discussions so communication support continues naturally at home.',
+      'Sessions are one-on-one and paced to your child’s comfort, blending evidence-informed speech-language pathology strategies with play-based activities, visual supports, and functional communication practice.',
   },
   {
-    question: 'Are online speech therapy sessions available?',
+    question: 'What role do parents and caregivers play in therapy?',
     answer:
-      'Yes. Alongside centre-based sessions in Rajajinagar and home visits across nearby Bengaluru neighbourhoods, Swaralaya offers online speech therapy for children where suitable—as well as parent-coaching sessions. Suitability can be confirmed directly with our team.',
+      'Parents and caregivers are active partners at Swaralaya. We provide hands-on parent coaching, simple home strategies for everyday routines, and regular progress reviews so communication support continues naturally beyond the clinic.',
   },
   {
-    question: 'Where is Swaralaya located?',
+    question: 'Are centre-based, home-based or online speech therapy sessions available?',
     answer:
-      'Swaralaya Speech Therapy and Rehabilitation Centre is located at 1st Floor, Polar Bear Ice Cream Building, 155, 19th Main Road, 2nd Block, Rajajinagar, Bengaluru, Karnataka 560010, serving families across Rajajinagar, Basaveshwaranagar, Vijayanagar, Mahalakshmipuram, and nearby areas.',
+      'Yes. Centre-based sessions are available at our Rajajinagar centre (1st Floor, Polar Bear Ice Cream Building, 155, 19th Main Road, 2nd Block, Bengaluru 560010), alongside home visits across nearby Bengaluru areas and online speech therapy or parent-coaching sessions where clinically appropriate.',
   },
 ];
 ---
 
 <BaseLayout
   title="Child Speech Therapy in Rajajinagar, Bengaluru | Swaralaya"
-  description="Child Speech and Language Therapy in Rajajinagar, Bengaluru for speech delay, late talking, autism, ADHD, pronunciation, stammering, and social communication."
+  description="Child Speech Therapy in Rajajinagar, Bengaluru supporting speech sound articulation, receptive and expressive language, fluency, and functional communication."
   canonicalPath="/services/child-speech-therapy/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -132,7 +159,8 @@ const childSpeechFaqs: FAQItem[] = [
   ]}
   serviceSchema={{
     name: 'Child Speech and Language Therapy',
-    description: 'Helping children develop speech, language, clarity, fluency, and social communication skills.',
+    description:
+      'Child Speech and Language Therapy in Rajajinagar, Bengaluru supporting articulation, receptive and expressive language, fluency, social communication, and functional communication.',
     url: '/services/child-speech-therapy/',
     serviceType: 'Pediatric Speech Therapy',
   }}
@@ -147,17 +175,35 @@ const childSpeechFaqs: FAQItem[] = [
     ]}
     eyebrow="Child Speech Therapy in Rajajinagar, Bengaluru"
     title="Child Speech and Language Therapy"
-    intro="Warm, structured, parent-inclusive speech therapy for children in Bengaluru—helping young learners in Rajajinagar and nearby areas build meaningful words, clarity, confidence, and social communication."
+    intro="Warm, structured, parent-inclusive speech therapy for children in Bengaluru—helping young learners in Rajajinagar and nearby areas build speech clarity, receptive and expressive language, fluency, and functional communication."
     image="/images/hero-therapy.jpg"
-    imageAlt="Child speech and language therapy session at Swaralaya in Rajajinagar"
+    imageAlt="Child speech and language therapy session at Swaralaya in Rajajinagar, Bengaluru"
   />
 
+  <!-- Key Areas of Child Speech and Language Therapy -->
   <section class="py-14 sm:py-18">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+      <div class="max-w-3xl">
+        <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
+          Key Areas of Child Speech and Language Therapy
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">
+          Our speech-language support addresses six core areas of childhood communication, tailored to each child’s developmental stage:
+        </p>
+      </div>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {keyAreas.map((item) => (
+          <div class="rounded-xl border border-sage-border bg-cream p-6">
+            <h3 class="font-serif text-xl font-semibold text-teal-deep">{item.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt-14 font-serif text-2xl font-semibold text-teal-deep sm:text-3xl">
         How We Support Children’s Communication
       </h2>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {areas.map((item) => (
           <div class="rounded-xl border border-sage-border bg-cream p-6">
             <h3 class="font-serif text-xl font-semibold text-teal-deep">{item.title}</h3>
@@ -197,15 +243,15 @@ const childSpeechFaqs: FAQItem[] = [
     </div>
   </section>
 
-  <!-- When Should You Consider a Speech and Language Assessment? -->
+  <!-- When Parents May Consider an Assessment -->
   <section class="bg-white py-14 sm:py-18">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="max-w-3xl">
         <h2 class="font-serif text-3xl font-semibold text-teal-deep sm:text-4xl">
-          When Should You Consider a Speech and Language Assessment?
+          When Parents May Consider an Assessment
         </h2>
         <p class="mt-3 text-base leading-relaxed text-ink-muted">
-          Every child develops at their own pace, and noticing one or more of these signs does not by itself indicate a diagnosis. However, scheduling a child speech and language assessment can give you clear, reassuring insight into your child’s communication strengths and whether timely support would help.
+          Every child develops at their own pace, and developmental differences vary widely. Noticing one or more of these signs does not by itself establish a diagnosis—however, scheduling a child speech and language assessment can give you clear, reassuring insight into your child’s communication strengths and whether timely support would help:
         </p>
       </div>
 
@@ -226,23 +272,29 @@ const childSpeechFaqs: FAQItem[] = [
           Depending on your child’s developmental profile, our team may also coordinate support across related therapy areas:
         </p>
         <div class="mt-4 flex flex-wrap gap-3">
+          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Speech and Language Therapy &rarr;
+          </a>
           <a href={withBase('/services/oral-placement-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Oral Placement Therapy (OPT) &rarr;
           </a>
           <a href={withBase('/services/feeding-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Feeding Therapy &rarr;
           </a>
-          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-            Child Occupational Therapy &rarr;
-          </a>
           <a href={withBase('/services/early-intervention/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Early Intervention &rarr;
+          </a>
+          <a href={withBase('/services/child-occupational-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Child Occupational Therapy &rarr;
           </a>
           <a href={withBase('/services/behavioural-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
             Behavioural Therapy &rarr;
           </a>
-          <a href={withBase('/services/speech-language-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
-            All Speech &amp; Language Services &rarr;
+          <a href={withBase('/services/adult-speech-therapy/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Adult Speech Therapy &rarr;
+          </a>
+          <a href={withBase('/contact-us/')} class="rounded-lg border border-teal-deep/25 bg-white px-4 py-2 text-sm font-semibold text-teal-deep hover:bg-sage-soft">
+            Contact Us &rarr;
           </a>
         </div>
       </div>
